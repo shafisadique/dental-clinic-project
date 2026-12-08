@@ -1,0 +1,544 @@
+// ============================================================
+// SERVICES SECTION – Premium Redesign (Navy + Teal, No Gold)
+// ============================================================
+
+.services-section {
+  padding: 60px 0 80px;
+  background: var(--off-white, #F8FAFC);
+  position: relative;
+  overflow: hidden;
+
+  // Subtle background glow
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 50%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(42, 157, 143, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 40%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(10, 61, 98, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+// ─── Section Header ──────────────────────────────────────
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-small, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--secondary, #2A9D8F);
+    background: rgba(42, 157, 143, 0.08);
+    padding: 5px 18px 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(42, 157, 143, 0.10);
+
+    i {
+      font-size: 0.55rem;
+      opacity: 0.7;
+    }
+  }
+
+  h2 {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--text-primary, #1A2A3A);
+    line-height: 1.15;
+    margin: 0 0 12px 0;
+
+    span {
+      color: var(--secondary, #2A9D8F);
+      font-style: italic;
+    }
+  }
+
+  .underline {
+    display: inline-block;
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary, #2A9D8F), var(--primary, #0A3D62));
+    border-radius: 4px;
+  }
+}
+
+// ─── Services Grid ──────────────────────────────────────
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+// ─── Service Card – Premium Design ──────────────────────
+.service-card {
+  background: var(--white, #FFFFFF);
+  border-radius: 20px;
+  padding: 32px 24px 26px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 4px 24px rgba(10, 61, 98, 0.06);
+  border: 1px solid rgba(10, 61, 98, 0.04);
+
+  // Top gradient line (expands on hover)
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3.5px;
+    background: linear-gradient(90deg, var(--primary, #0A3D62), var(--secondary, #2A9D8F), var(--primary, #0A3D62));
+    border-radius: 0 0 4px 4px;
+    transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0.7;
+  }
+
+  // Subtle glow ring behind icon (appears on hover)
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(42, 157, 143, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 0;
+  }
+
+  // All content sits above pseudo-elements
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  // ── Hover ──
+  &:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 56px rgba(10, 61, 98, 0.12);
+    border-color: rgba(42, 157, 143, 0.12);
+
+    &::before {
+      width: 70%;
+    }
+
+    &::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .service-icon {
+      background: var(--secondary, #2A9D8F);
+      color: var(--white, #FFFFFF);
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(42, 157, 143, 0.30);
+    }
+
+    .service-link {
+      color: var(--secondary, #2A9D8F);
+      gap: 12px;
+
+      &::after {
+        width: 100%;
+      }
+
+      i {
+        transform: translateX(5px) scale(1.1);
+      }
+    }
+
+    .card-number {
+      color: rgba(42, 157, 143, 0.25);
+    }
+  }
+
+  // ── Icon ──
+  .service-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 1.7rem;
+    color: var(--secondary, #2A9D8F);
+    background: rgba(42, 157, 143, 0.08);
+    transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    i {
+      transition: inherit;
+    }
+  }
+
+  // ── Title ──
+  h3 {
+    font-family: var(--font-primary, 'Poppins', sans-serif);
+    font-size: var(--fs-body-lg, 1.05rem);
+    font-weight: 700;
+    color: var(--text-primary, #1A2A3A);
+    margin: 0 0 6px 0;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  // ── Description ──
+  p {
+    font-size: var(--fs-small, 0.85rem);
+    line-height: 1.7;
+    color: var(--text-secondary, #4A5A6A);
+    margin: 0 0 18px 0;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  // ── Learn More Link ──
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-small, 0.8rem);
+    font-weight: 600;
+    color: var(--primary, #0A3D62);
+    transition: color 0.3s ease, gap 0.3s ease;
+    position: relative;
+
+    // Underline animation
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--secondary, #2A9D8F), var(--primary, #0A3D62));
+      transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    i {
+      font-size: 0.65rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  }
+
+  // ── Number Badge (premium touch) ──
+  .card-number {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: rgba(10, 61, 98, 0.06);
+    letter-spacing: 0.5px;
+    font-family: var(--font-primary, 'Poppins', sans-serif);
+    user-select: none;
+    transition: color 0.4s ease;
+    z-index: 2;
+  }
+}
+
+// ─── Scroll Animation (fade-up) ─────────────────────────
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*==========================================================
+  MOBILE (TABLET + PHONE)
+==========================================================*/
+
+@media (max-width:768px){
+
+/* Section */
+
+.services-section{
+    padding:40px 0 50px;
+}
+
+/* Header */
+
+.section-header{
+    margin-bottom:26px;
+    padding:0 16px;
+}
+
+.section-header .section-tag{
+    font-size:.65rem;
+    letter-spacing:1.4px;
+    padding:6px 16px;
+}
+
+.section-header h2{
+    font-size:2rem;
+    line-height:1.2;
+    margin-top:10px;
+}
+
+/* Slider */
+
+.services-grid{
+
+    display:flex;
+
+    flex-wrap:nowrap;
+
+    overflow-x:auto;
+    overflow-y:hidden;
+
+    gap:16px;
+
+    padding:8px 16px 18px;
+
+    scroll-snap-type:x mandatory;
+
+    scroll-behavior:smooth;
+
+    -webkit-overflow-scrolling:touch;
+
+    scrollbar-width:none;
+
+}
+
+.services-grid::-webkit-scrollbar{
+    display:none;
+}
+
+/* Card */
+
+.service-card{
+
+    flex:0 0 calc(50% - 8px);
+
+    min-width:calc(50% - 8%);
+
+    scroll-snap-align:start;
+
+    border-radius:18px;
+
+    padding:20px 16px;
+
+}
+
+/* Icon */
+
+.service-card .service-icon{
+
+    width:52px;
+    height:52px;
+
+    font-size:1.3rem;
+
+    margin:0 auto 14px;
+
+}
+
+/* Title */
+
+.service-card h3{
+
+    font-size:1rem;
+
+    line-height:1.35;
+
+    margin-bottom:8px;
+
+}
+
+/* Description */
+
+.service-card p{
+
+    font-size:.78rem;
+
+    line-height:1.55;
+
+    margin-bottom:14px;
+
+    max-width:100%;
+
+}
+
+/* Learn More */
+
+.service-card .service-link{
+
+    font-size:.78rem;
+
+}
+
+}
+
+/*==========================================================
+  SMALL PHONES
+==========================================================*/
+
+@media(max-width:480px){
+
+.services-section{
+
+    padding:30px 0 40px;
+
+}
+
+.section-header{
+
+    margin-bottom:20px;
+
+    padding:0 14px;
+
+}
+
+.section-header .section-tag{
+
+    font-size:.60rem;
+
+    padding:5px 14px;
+
+}
+
+.section-header h2{
+
+    font-size:1.65rem;
+
+    line-height:1.2;
+
+}
+
+/* Slider */
+
+.services-grid{
+
+    gap:14px;
+
+    padding:6px 14px 16px;
+
+}
+
+/* Cards (2 visible) */
+
+.service-card{
+
+    flex:0 0 48%;
+
+    min-width:48%;
+
+    padding:18px 14px;
+
+    border-radius:16px;
+
+}
+
+/* Icon */
+
+.service-card .service-icon{
+
+    width:46px;
+
+    height:46px;
+
+    font-size:1.15rem;
+
+    margin-bottom:10px;
+
+}
+
+/* Title */
+
+.service-card h3{
+
+    font-size:.90rem;
+
+    line-height:1.3;
+
+}
+
+/* Text */
+
+.service-card p{
+
+    font-size:.72rem;
+
+    line-height:1.5;
+
+    margin-bottom:12px;
+
+}
+
+/* Link */
+
+.service-card .service-link{
+
+    font-size:.72rem;
+
+}
+
+/* Hide number badge */
+
+.service-card .card-number{
+
+    display:none;
+
+}
+
+}
+
+/*==========================================================
+  EXTRA SMALL PHONES
+==========================================================*/
+
+@media(max-width:360px){
+
+.service-card{
+
+    flex:0 0 75%;
+
+    min-width:75%;
+
+}
+
+}

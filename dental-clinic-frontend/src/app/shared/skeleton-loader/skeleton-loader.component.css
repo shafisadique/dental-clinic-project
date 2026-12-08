@@ -1,0 +1,176 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/*=========================================
+Container
+=========================================*/
+
+.skeleton-table {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+/*=========================================
+Rows
+=========================================*/
+
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 70px 1.8fr 120px 120px 120px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.skeleton-row:last-child {
+  border-bottom: none;
+}
+
+.skeleton-header {
+  background: #f8fafc;
+}
+
+/*=========================================
+Skeleton Base
+=========================================*/
+
+.skeleton-box,
+.skeleton-circle,
+.skeleton-square,
+.skeleton-pill {
+  position: relative;
+  overflow: hidden;
+  background: #eceff3;
+}
+
+.skeleton-box::after,
+.skeleton-circle::after,
+.skeleton-square::after,
+.skeleton-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.75),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
+
+/*=========================================
+Shapes
+=========================================*/
+
+.skeleton-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.skeleton-square {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.skeleton-pill {
+  width: 80px;
+  height: 24px;
+  border-radius: 999px;
+}
+
+.skeleton-box {
+  border-radius: 6px;
+}
+
+/*=========================================
+Widths
+=========================================*/
+
+.w-40 { width: 40px; }
+.w-60 { width: 60px; }
+.w-70 { width: 70px; }
+.w-80 { width: 80px; }
+.w-90 { width: 90px; }
+.w-120 { width: 120px; }
+.w-180 { width: 180px; }
+
+.h-12 { height: 12px; }
+.h-16 { height: 16px; }
+
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+/*=========================================
+Actions
+=========================================*/
+
+.action-group {
+  display: flex;
+  gap: 10px;
+}
+
+/*=========================================
+Animation
+=========================================*/
+
+@keyframes shimmer {
+
+  100% {
+    transform: translateX(100%);
+  }
+
+}
+
+/*=========================================
+Dark Theme
+=========================================*/
+
+body.dark-theme .skeleton-table {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-theme .skeleton-header {
+  background: #0f172a;
+}
+
+body.dark-theme .skeleton-row {
+  border-color: #334155;
+}
+
+body.dark-theme .skeleton-box,
+body.dark-theme .skeleton-circle,
+body.dark-theme .skeleton-square,
+body.dark-theme .skeleton-pill {
+  background: #334155;
+}
+
+/*=========================================
+Responsive
+=========================================*/
+
+@media (max-width: 900px) {
+
+  .skeleton-row {
+    grid-template-columns: 50px 1fr;
+    gap: 14px;
+  }
+
+  .skeleton-row > :nth-child(3),
+  .skeleton-row > :nth-child(4),
+  .skeleton-row > :nth-child(5) {
+    display: none;
+  }
+
+}

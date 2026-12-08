@@ -1,0 +1,796 @@
+// ======================================================
+// WHY CHOOSE US
+// PART 1
+// ======================================================
+
+.why-us-section{
+    position:relative;
+    overflow:hidden;
+    background:var(--white);
+    padding:var(--section-padding) 0;
+}
+
+// ======================================================
+// BACKGROUND
+// ======================================================
+
+.bg-decoration{
+
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+
+}
+
+// =======================================
+// Blur Circles
+// =======================================
+
+.blur-circle{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.35;
+
+}
+
+.circle-1{
+
+    width:420px;
+    height:420px;
+
+    top:-180px;
+    left:-150px;
+
+    background:rgba(var(--secondary-rgb),.20);
+
+}
+
+.circle-2{
+
+    width:380px;
+    height:380px;
+
+    right:-120px;
+    top:80px;
+
+    background:rgba(var(--primary-rgb),.10);
+
+}
+
+.circle-3{
+
+    width:320px;
+    height:320px;
+
+    bottom:-120px;
+    left:40%;
+
+    background:rgba(var(--secondary-rgb),.15);
+
+}
+
+// =======================================
+// Dot Pattern
+// =======================================
+
+.dots{
+
+    position:absolute;
+
+    width:110px;
+    height:110px;
+
+    background-image:radial-gradient(
+    rgba(var(--secondary-rgb),.35) 2px,
+    transparent 2px);
+
+    background-size:18px 18px;
+
+    opacity:.55;
+
+}
+
+.dots-left{
+
+    top:140px;
+    left:120px;
+
+}
+
+.dots-right{
+
+    right:100px;
+    top:90px;
+
+}
+
+// =======================================
+// Decorative Curves
+// =======================================
+
+.curve{
+
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(var(--secondary-rgb),.12);
+
+}
+
+.curve-1{
+
+    width:700px;
+    height:700px;
+
+    right:-320px;
+    top:120px;
+
+}
+
+.curve-2{
+
+    width:900px;
+    height:900px;
+
+    left:-500px;
+    bottom:-520px;
+
+}
+
+// ======================================================
+// Container
+// ======================================================
+
+.why-us-section .container{
+
+    position:relative;
+    z-index:2;
+
+}
+
+// ======================================================
+// HEADER
+// ======================================================
+
+.section-header{
+
+    text-align:center;
+
+    max-width:760px;
+
+    margin:0 auto 70px;
+
+}
+
+.section-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    padding:10px 28px;
+
+    border-radius:50px;
+
+    background:var(--secondary-light);
+
+    color:var(--secondary);
+
+    font-size:var(--fs-small);
+
+    font-weight:var(--fw-semibold);
+
+    letter-spacing:1px;
+
+    margin-bottom:20px;
+
+}
+
+.section-tag::before,
+.section-tag::after{
+
+    content:'';
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--secondary);
+
+}
+
+.section-header h2{
+
+    margin-bottom:18px;
+
+}
+
+.section-header p{
+
+    max-width:650px;
+
+    margin:auto;
+
+}
+
+// ======================================================
+// MAIN GRID
+// ======================================================
+
+.why-wrapper{
+
+    display:grid;
+
+    grid-template-columns:320px 1fr 320px;
+
+    align-items:center;
+
+    gap:40px;
+
+}
+
+// ======================================================
+// RESPONSIVE
+// ======================================================
+
+@media(max-width:1200px){
+
+.why-wrapper{
+
+grid-template-columns:280px 1fr 280px;
+
+gap:30px;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.section-header{
+
+margin-bottom:50px;
+
+}
+
+.why-wrapper{
+
+grid-template-columns:1fr;
+
+gap:40px;
+
+}
+
+}
+
+// ======================================================
+// WHY CHOOSE US
+// PART 2
+// ======================================================
+
+// =======================================
+// FEATURES COLUMN
+// =======================================
+
+.features-column{
+
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+
+}
+
+// =======================================
+// FEATURE CARD
+// =======================================
+
+.feature-card{
+
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+
+    padding:26px;
+
+    background:rgba(255,255,255,.78);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(var(--primary-rgb),.06);
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition-smooth);
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.feature-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:5px;
+    height:100%;
+
+    background:linear-gradient(
+        to bottom,
+        var(--secondary),
+        var(--primary)
+    );
+
+    transform:scaleY(0);
+
+    transform-origin:top;
+
+    transition:.45s;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+
+    border-color:rgba(var(--secondary-rgb),.18);
+
+}
+
+.feature-card:hover::before{
+
+    transform:scaleY(1);
+
+}
+
+// =======================================
+// ICON
+// =======================================
+
+.feature-icon{
+
+    width:70px;
+    height:70px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:22px;
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary-light),
+        #ffffff
+    );
+
+    color:var(--secondary);
+
+    font-size:28px;
+
+    transition:var(--transition-smooth);
+
+}
+
+.feature-card:hover .feature-icon{
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary),
+        var(--primary)
+    );
+
+    color:var(--white);
+
+    transform:rotate(-8deg) scale(1.08);
+
+}
+
+// =======================================
+// CONTENT
+// =======================================
+
+.feature-content{
+
+    flex:1;
+
+}
+
+.feature-content h4{
+
+    font-size:1.1rem;
+
+    margin-bottom:10px;
+
+}
+
+.feature-content p{
+
+    font-size:.93rem;
+
+    line-height:1.8;
+
+    margin:0;
+
+}
+
+// =======================================
+// CENTER IMAGE
+// =======================================
+
+.center-image{
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.center-image img{
+
+    width:100%;
+    max-width:480px;
+
+    border-radius:40px;
+
+    object-fit:cover;
+
+    position:relative;
+
+    z-index:3;
+
+    box-shadow:var(--shadow-premium);
+
+}
+
+// =======================================
+// OUTER RINGS
+// =======================================
+
+.image-ring{
+
+    position:absolute;
+
+    width:520px;
+    height:520px;
+
+    border-radius:50%;
+
+    border:2px dashed rgba(var(--secondary-rgb),.18);
+
+    animation:ringRotate 40s linear infinite;
+
+}
+
+.image-ring::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:22px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(var(--primary-rgb),.10);
+
+}
+
+.image-ring::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-28px;
+
+    border-radius:50%;
+
+    border:1px dashed rgba(var(--secondary-rgb),.10);
+
+}
+
+// =======================================
+// FLOATING CARD
+// =======================================
+
+.floating-card{
+
+    position:absolute;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:16px 22px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    box-shadow:var(--shadow-md);
+
+    z-index:5;
+
+    animation:floatCard 4s ease-in-out infinite;
+
+}
+
+.floating-card .icon{
+
+    width:54px;
+    height:54px;
+
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--secondary-light);
+
+    color:var(--secondary);
+
+    font-size:22px;
+
+}
+
+.floating-card h5{
+
+    font-size:1.2rem;
+
+    margin-bottom:2px;
+
+}
+
+.floating-card span{
+
+    font-size:.82rem;
+
+    color:var(--text-secondary);
+
+}
+
+// =======================================
+// CARD POSITIONS
+// =======================================
+
+.rating-card{
+
+    top:50px;
+    left:-40px;
+
+}
+
+.patient-card{
+
+    right:-40px;
+    bottom:50px;
+
+    animation-delay:1.8s;
+
+}
+
+// ======================================================
+// WHY CHOOSE US
+// PART 3
+// ======================================================
+
+// =======================================
+// FLOATING ANIMATIONS
+// =======================================
+
+@keyframes floatCard {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+
+}
+
+@keyframes ringRotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+.center-image img{
+
+    animation: imageFloat 6s ease-in-out infinite;
+
+}
+
+@keyframes imageFloat{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+// =======================================
+// SCROLL ANIMATION
+// =======================================
+
+.animate-on-scroll{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+// =======================================
+// PREMIUM HOVER
+// =======================================
+
+.feature-card:hover .feature-content h4{
+
+color:var(--secondary);
+
+transition:.35s;
+
+}
+
+.feature-card:hover p{
+
+color:var(--text-primary);
+
+}
+
+// =======================================
+// IMAGE SHINE EFFECT
+// =======================================
+
+.center-image{
+
+overflow:visible;
+
+}
+
+.center-image::before{
+
+content:'';
+
+position:absolute;
+
+width:120px;
+height:500px;
+
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.45),
+transparent);
+
+left:-120px;
+
+transform:skewX(-20deg);
+
+animation:shine 6s infinite;
+
+z-index:4;
+
+}
+
+@keyframes shine{
+
+0%{
+
+left:-180px;
+
+}
+
+100%{
+
+left:700px;
+
+}
+
+}
+
+
+@media (max-width: 768px) {
+.rating-card{
+     top:0px !important;
+    left:-20px;
+}
+.patient-card{
+
+    right:-40px;
+    bottom:0px;
+
+    animation-delay:1.8s;
+
+}
+.floating-card{
+
+    position:absolute;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:10px 15px;
+    
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:10px;
+
+    box-shadow:var(--shadow-md);
+
+    z-index:5;
+
+    animation:floatCard 4s ease-in-out infinite;
+
+}
+}

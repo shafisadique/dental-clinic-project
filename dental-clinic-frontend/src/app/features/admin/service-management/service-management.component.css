@@ -1,0 +1,278 @@
+.service-management {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.service-management app-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.service-management app-card .card {
+  height: 100%;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header-row {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.header-row h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ==========================
+   ACTIONS BAR
+========================== */
+
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.add-btn {
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 4px 10px rgba(0, 0, 0, .08);
+}
+
+.search-field {
+  width: 220px;
+}
+
+::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+::ng-deep .search-field .mdc-notched-outline__leading,
+::ng-deep .search-field .mdc-notched-outline__notch,
+::ng-deep .search-field .mdc-notched-outline__trailing {
+  border-color: #dbe3ee !important;
+}
+
+::ng-deep .search-field .mat-mdc-text-field-wrapper {
+  height: 40px !important;
+  background: #fff;
+}
+
+::ng-deep .search-field input {
+  font-size: 13px;
+}
+
+/* ==========================
+   TABLE AREA
+========================== */
+
+.table-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+/* ==========================
+   TABLE
+========================== */
+
+table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: #fff;
+}
+
+.mat-mdc-header-row {
+  height: 48px !important;
+  background: #f8fafc;
+}
+
+.mat-mdc-header-cell {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.mat-mdc-row {
+  height: 56px !important;
+  transition: background .2s ease;
+}
+
+.mat-mdc-row:hover {
+  background: #f8fafc;
+}
+
+.mat-mdc-cell {
+  font-size: 13px;
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Column Widths */
+.mat-column-icon     { width: 70px; }
+.mat-column-name     { width: 200px; }
+.mat-column-description { width: 320px; }
+.mat-column-duration { width: 120px; }
+.mat-column-status   { width: 140px; }
+.mat-column-actions  { width: 180px; }
+
+.service-icon {
+  font-size: 22px;
+}
+
+.service-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.description-cell {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-buttons button {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.action-buttons mat-icon {
+  font-size: 18px;
+}
+
+::ng-deep .mat-mdc-slide-toggle {
+  transform: scale(0.85);
+}
+
+.mat-mdc-paginator {
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+/* Scrollbar */
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+/* Dialog */
+::ng-deep .centered-dialog .mat-mdc-dialog-container {
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+/* Dark Mode */
+body.dark-theme .header-row,
+body.dark-theme .actions-row {
+  background: #111827;
+  border-color: #334155;
+}
+
+body.dark-theme .header-row h2 {
+  color: #f8fafc;
+}
+
+body.dark-theme table {
+  background: #111827;
+}
+
+body.dark-theme .mat-mdc-header-row {
+  background: #1e293b;
+}
+
+body.dark-theme .mat-mdc-header-cell {
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+body.dark-theme .mat-mdc-cell {
+  color: #cbd5e1;
+  border-color: #1e293b;
+}
+
+body.dark-theme .mat-mdc-row:hover {
+  background: #1e293b;
+}
+
+body.dark-theme .service-name {
+  color: #f8fafc;
+}
+
+body.dark-theme .mat-mdc-paginator {
+  background: #111827;
+  border-color: #334155;
+}

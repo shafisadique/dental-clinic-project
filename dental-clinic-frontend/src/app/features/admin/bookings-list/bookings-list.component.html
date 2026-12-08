@@ -1,0 +1,74 @@
+<div class="page-container">
+  <!-- Toolbar -->
+  <app-data-grid-toolbar
+    title="Bookings"
+    subtitle="Manage all patient appointments"
+    searchPlaceholder="Search bookings..."
+    addButtonText="New Booking"
+    [showAddButton]="true"
+    [showExportButton]="true"
+    [filters]="['All', 'Pending', 'Confirmed', 'Completed', 'Cancelled']"
+    (search)="onSearch($event)"
+    (filterChange)="onFilter($event)"
+    (add)="addBooking()"
+    (export)="exportBookings()">
+  </app-data-grid-toolbar>
+
+  <app-card variant="elevated" padding="0" class="table-card">
+
+    <!-- Loading State -->
+    @if (isLoading) {
+      <app-skeleton-loader [rows]="8"></app-skeleton-loader>
+    }
+
+    <!-- Error State -->
+    @else if (hasError) {
+      <div class="error-state text-center py-12">
+        <p class="text-danger">{{ errorMessage }}</p>
+        <button class="btn btn-primary mt-4" (click)="loadBookings()">
+          Retry
+        </button>
+      </div>
+    }
+
+    <!-- Data State -->
+    @else {
+      @if (filteredBookings.length > 0) {
+        <!-- Scrollable table wrapper -->
+        <div class="table-wrapper">
+          <app-table
+            [columns]="columns"
+            [data]="pagedBookings"
+            [cellTemplates]="cellTemplates"
+            (rowClick)="onRowClick($event)">
+          </app-table>
+        </div>
+
+        <!-- Pagination Component (fixed at bottom) -->
+        <app-pagination
+          [length]="totalItems"
+          [pageIndex]="pageIndex"
+          [pageSize]="pageSize"
+          [pageSizeOptions]="pageSizeOptions"
+          [showFirstLastButtons]="showFirstLastButtons"
+          (page)="onPageEvent($event)">
+        </app-pagination>
+
+      } @else {
+        <div class="no-data text-center py-12">
+          <h3>No appointments found for "{{ selectedStatus }}".</h3>
+        </div>
+      }
+    }
+
+  </app-card>
+</div>
+
+<!-- Status Template -->
+<ng-template #statusTemplate let-row>
+  <span
+    class="status-badge"
+    [ngClass]="'status-' + row.status">
+    {{ row.status | titlecase }}
+  </span>
+</ng-template>

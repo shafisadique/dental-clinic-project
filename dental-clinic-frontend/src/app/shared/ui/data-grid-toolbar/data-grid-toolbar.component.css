@@ -1,0 +1,309 @@
+:host{
+    display:block;
+    margin:20px;
+}
+
+/*====================================
+TITLE
+====================================*/
+
+.page-title{
+    margin-bottom:22px;
+}
+
+.page-title h2{
+
+    margin:0;
+
+    font-size:28px;
+
+    font-weight:800;
+
+    color:#0F172A;
+
+    letter-spacing:-1px;
+
+}
+
+.page-title p{
+
+    margin:6px 0 0;
+
+    color:#64748B;
+
+    font-size:12px;
+
+}
+
+/*====================================
+SECOND ROW
+====================================*/
+
+.toolbar-actions{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+/*====================================
+LEFT
+====================================*/
+
+.left-actions{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+/*====================================
+RIGHT
+====================================*/
+
+.right-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+/*====================================
+BUTTONS
+====================================*/
+
+.btn{
+
+    height:46px;
+
+    padding:0 22px;
+
+    border-radius:12px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.btn-primary{
+
+    border:none;
+
+    color:#fff;
+
+    background:#44A1A3;
+
+}
+
+.btn-primary:hover{
+
+    background:#36898B;
+
+}
+
+.btn-outline{
+
+    background:#fff;
+
+    border:1px solid #D8E3EC;
+
+    color:#334155;
+
+}
+
+.btn-outline:hover{
+
+    border-color:#44A1A3;
+
+}
+
+/*====================================
+SEARCH
+====================================*/
+
+.search-box{
+
+    position:relative;
+
+    width:360px;
+
+}
+
+.search-box .material-icons{
+
+    position:absolute;
+
+    left:16px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#94A3B8;
+
+    font-size:18px;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    height:46px;
+
+    padding-left:46px;
+
+    padding-right:16px;
+
+    border-radius:12px;
+
+    border:1px solid #D9E2EC;
+
+    background:#fff;
+
+    font-size:14px;
+
+    transition:.25s;
+
+    outline:none;
+
+}
+
+.search-box input:focus{
+
+    border-color:#44A1A3;
+
+    box-shadow:0 0 0 3px rgba(68,161,163,.15);
+
+}
+
+/*====================================
+FILTER
+====================================*/
+
+select{
+
+    width:180px;
+
+    height:46px;
+
+    border-radius:12px;
+
+    border:1px solid #D9E2EC;
+
+    padding:0 14px;
+
+    background:#fff;
+
+    font-size:14px;
+
+    outline:none;
+
+}
+
+/*====================================
+DARK
+====================================*/
+
+body.dark-theme .page-title h2{
+
+    color:#F8FAFC;
+
+}
+
+body.dark-theme .page-title p{
+
+    color:#94A3B8;
+
+}
+
+body.dark-theme .search-box input,
+body.dark-theme select{
+
+    background:#1E293B;
+
+    color:white;
+
+    border-color:#334155;
+
+}
+
+body.dark-theme .btn-outline{
+
+    background:#1E293B;
+
+    border-color:#334155;
+
+    color:#CBD5E1;
+
+}
+
+/*====================================
+RESPONSIVE
+====================================*/
+
+@media(max-width:992px){
+
+.toolbar-actions{
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+}
+
+.left-actions{
+
+    width:100%;
+
+}
+
+.right-actions{
+
+    width:100%;
+
+    flex-direction:column;
+
+}
+
+.search-box{
+
+    width:100%;
+
+}
+
+select{
+
+    width:100%;
+
+}
+
+.btn{
+
+    flex:1;
+
+    justify-content:center;
+
+}
+
+}

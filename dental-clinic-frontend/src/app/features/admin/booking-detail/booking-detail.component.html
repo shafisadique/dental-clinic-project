@@ -1,0 +1,193 @@
+<div class="booking-detail-container">
+  <!-- Premium Header -->
+  <div class="premium-header">
+    <div class="header-left">
+      <button mat-icon-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-info">
+        <h1>Booking <span>Details</span></h1>
+        <span class="booking-id">#{{ booking?.bookingId || booking?._id }}</span>
+      </div>
+    </div>
+    <div class="header-right">
+      @if (booking) {
+        <span class="status-badge premium" [class]="'status-' + booking.status?.replace('_', '-')">
+          <span class="status-dot"></span>
+          {{ booking.status | titlecase }}
+        </span>
+      }
+    </div>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="scrollable-content">
+    @if (isLoading) {
+      <div class="loading-placeholder">
+        <p>Loading booking details...</p>
+      </div>
+    } @else if (booking) {
+      <div class="detail-grid">
+        <!-- Left: Info Card -->
+        <mat-card class="info-card premium-card">
+          <mat-card-content>
+            <!-- Patient Details -->
+            <div class="card-section">
+              <div class="section-header">
+                <mat-icon>person</mat-icon>
+                <h3>Patient Details</h3>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>badge</mat-icon> Full Name</span>
+                <span class="value">{{ booking.patient?.name }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>phone</mat-icon> Phone</span>
+                <span class="value">{{ booking.patient?.phone }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>email</mat-icon> Email</span>
+                <span class="value">{{ booking.patient?.email }}</span>
+              </div>
+              @if (booking.patient?.message) {
+                <div class="detail-row">
+                  <span class="label"><mat-icon>chat</mat-icon> Message</span>
+                  <span class="value">{{ booking.patient?.message }}</span>
+                </div>
+              }
+            </div>
+            <!-- Appointment Details -->
+            <div class="card-section">
+              <div class="section-header">
+                <mat-icon>event_note</mat-icon>
+                <h3>Appointment Details</h3>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>medical_services</mat-icon> Service</span>
+                <span class="value">{{ booking.service?.name }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>calendar_today</mat-icon> Date</span>
+                <span class="value">{{ booking.date | date:'fullDate' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>schedule</mat-icon> Time</span>
+                <span class="value">{{ booking.time || 'Not Set' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label"><mat-icon>access_time</mat-icon> Booked On</span>
+                <span class="value">{{ booking.createdAt | date:'medium' }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Right: Actions Card -->
+        <mat-card class="action-card premium-card">
+          <mat-card-content>
+            <!-- Status Change -->
+            <div class="card-section">
+              <div class="section-header">
+                <mat-icon>settings</mat-icon>
+                <h3>Actions</h3>
+              </div>
+              <div class="select-wrapper">
+                <label class="field-label">Change Status</label>
+                <ng-select
+                  [items]="statusList"
+                  bindLabel="label"
+                  bindValue="value"
+                  [(ngModel)]="selectedStatus"
+                  (ngModelChange)="onStatusChange($event)"
+                  [clearable]="false"
+                  [searchable]="false"
+                  class="status-select premium-select">
+                </ng-select>
+              </div>
+              <!-- Buttons -->
+              <div class="action-buttons">
+                @if (booking.status === 'pending') {
+                  <button mat-raised-button color="primary" (click)="confirmBooking()" class="action-btn confirm-btn">
+                    <mat-icon>check_circle</mat-icon> Confirm
+                  </button>
+                }
+                @if (booking.status === 'confirmed') {
+                  <button mat-raised-button color="accent" (click)="completeBooking()" class="action-btn complete-btn">
+                    <mat-icon>done_all</mat-icon> Complete
+                  </button>
+                  <button mat-raised-button color="warn" (click)="markAsNoShow()" class="action-btn no-show-btn">
+                    <mat-icon>person_off</mat-icon> No-Show
+                  </button>
+                }
+                @if (booking.status !== 'cancelled' && booking.status !== 'completed') {
+                  <button mat-raised-button color="warn" (click)="cancelBooking()" class="action-btn cancel-btn">
+                    <mat-icon>cancel</mat-icon> Cancel
+                  </button>
+                }
+                @if (booking.status === 'confirmed' || booking.status === 'pending') {
+                  <button mat-raised-button color="primary" (click)="openRescheduleDialog()" class="action-btn reschedule-btn">
+                    <mat-icon>event</mat-icon> Reschedule
+                  </button>
+                }
+                <button mat-raised-button color="warn" (click)="deleteBooking()" class="action-btn delete-btn">
+                  <mat-icon>delete</mat-icon> Delete
+                </button>
+              </div>
+            </div>
+            <!-- Notes -->
+            <div class="card-section">
+              <div class="section-header">
+                <mat-icon>note_add</mat-icon>
+                <h3>Admin Notes</h3>
+              </div>
+              <mat-form-field appearance="outline" class="full-width notes-field">
+                <textarea matInput [(ngModel)]="notes" rows="4" placeholder="Add internal notes about this appointment..."></textarea>
+              </mat-form-field>
+              <button mat-raised-button color="primary" (click)="saveNotes()" class="save-notes-btn">
+                <mat-icon>save</mat-icon> Save Notes
+              </button>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Reschedule Section -->
+      @if (showReschedule) {
+        <div class="reschedule-section">
+          <mat-card class="reschedule-card premium-card">
+            <mat-card-content>
+              <div class="section-header">
+                <mat-icon>event</mat-icon>
+                <h3>Reschedule Appointment</h3>
+              </div>
+              <div class="reschedule-form">
+                <mat-form-field appearance="outline">
+                  <mat-label>New Date</mat-label>
+                  <input matInput [matDatepicker]="picker" [(ngModel)]="newDate" />
+                  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>New Time</mat-label>
+                  <input matInput [(ngModel)]="newTime" placeholder="10:30 AM" />
+                </mat-form-field>
+                <div class="reschedule-actions">
+                  <button mat-raised-button color="primary" (click)="rescheduleBooking()" class="action-btn">
+                    <mat-icon>event</mat-icon> Save New Slot
+                  </button>
+                  <button mat-stroked-button (click)="showReschedule = false" class="action-btn">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+    } @else {
+      <div class="loading-placeholder">
+        <p>No booking data found.</p>
+      </div>
+    }
+  </div>
+</div>

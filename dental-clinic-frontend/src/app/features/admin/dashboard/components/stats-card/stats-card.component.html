@@ -1,0 +1,21 @@
+<div class="stats-card">
+
+  <div class="card-icon" [ngClass]="color">
+    <mat-icon>{{ icon }}</mat-icon>
+  </div>
+
+  <div class="card-content">
+
+    <div class="value">{{ value }}</div>
+    <div class="title">{{ title }}</div>
+
+    <div class="change" [class.down]="changeType === 'down'">
+      <mat-icon>
+        {{ changeType === 'up' ? 'arrow_upward' : 'arrow_downward' }}
+      </mat-icon>
+      <span>{{ change }}</span>
+    </div>
+
+  </div>
+
+</div>

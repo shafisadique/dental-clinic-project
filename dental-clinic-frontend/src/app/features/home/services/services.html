@@ -1,0 +1,27 @@
+<section class="services-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header animate-on-scroll">
+      <span class="section-tag">OUR SERVICES</span>
+      <h2>Complete Dental Care For You &amp; Your Family</h2>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="services-grid">
+      <div
+        class="service-card animate-on-scroll"
+        *ngFor="let service of services; let i = index"
+        [style.animation-delay]="i * 0.1 + 's'"
+      >
+        <div class="service-icon">
+          <i [class]="service.icon"></i>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <a [routerLink]="service.link" class="service-link">
+          Learn More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

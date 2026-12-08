@@ -1,0 +1,94 @@
+<section class="about-specialists section">
+  <div class="container">
+
+    <!-- SECTION HEADER -->
+    <div class="section-header">
+      <span class="section-tag">Meet Our Specialists</span>
+      <h2>
+        Caring Hands Behind
+        <span>Your Perfect Smile</span>
+      </h2>
+      <p>
+        Our experienced dental specialists combine advanced technology,
+        compassionate care and years of expertise to provide exceptional
+        treatment for every patient.
+      </p>
+    </div>
+
+    <!-- FEATURED DOCTOR -->
+    <div class="featured-specialist">
+      <div class="doctor-image">
+        <img [src]="featuredDoctor.image" [alt]="featuredDoctor.name" loading="lazy">
+        <div class="experience-badge">
+          <strong>{{ featuredDoctor.experience }}</strong>
+          <span>Years Experience</span>
+        </div>
+      </div>
+
+      <div class="doctor-content">
+        <span class="doctor-role">{{ featuredDoctor.title }}</span>
+        <h3>{{ featuredDoctor.name }}</h3>
+        <h5>{{ featuredDoctor.credentials }}</h5>
+        <p>{{ featuredDoctor.description }}</p>
+
+        <!-- Doctor Stats -->
+        <div class="doctor-info">
+          <div class="info-box">
+            <i class="fa-solid fa-user-doctor"></i>
+            <div>
+              <strong>{{ featuredDoctor.experience }}</strong>
+              <span>Years Experience</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-star"></i>
+            <div>
+              <strong>{{ featuredDoctor.rating }}</strong>
+              <span>Patient Rating</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-award"></i>
+            <div>
+              <strong>{{ featuredDoctor.treatments }}</strong>
+              <span>Successful Treatments</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="doctor-skills">
+          <span *ngFor="let skill of featuredDoctor.skills">
+            <i class="fa-solid fa-check"></i> {{ skill }}
+          </span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="doctor-actions">
+          <a routerLink="/appointment" class="btn btn-primary">Book Appointment</a>
+          <a routerLink="/contact" class="btn btn-outline">Contact Doctor</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID – using global card system -->
+    <div class="specialists-grid">
+      <div class="card doctor-card" *ngFor="let doctor of doctors">
+        <div class="card-image">
+          <img [src]="doctor.image" [alt]="doctor.name" loading="lazy">
+          <span class="card-badge" *ngIf="doctor.availability">Available</span>
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">{{ doctor.name }}</h4>
+          <h6 class="card-subtitle">{{ doctor.specialty }}</h6>
+          <p class="card-text">{{ doctor.description }}</p>
+          <div class="card-footer">
+            <span><i class="fa-solid fa-star"></i> {{ doctor.rating }}</span>
+            <span><i class="fa-regular fa-clock"></i> {{ doctor.experience }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

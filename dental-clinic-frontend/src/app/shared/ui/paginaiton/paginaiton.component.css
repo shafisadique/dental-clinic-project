@@ -1,0 +1,145 @@
+:host{
+
+display:block;
+
+width:100%;
+
+}
+
+/* ======================================================
+   WRAPPER
+====================================================== */
+
+.pagination-wrapper{
+
+background:#fff;
+
+border-top:1px solid #edf2f7;
+
+padding:10px 18px;
+
+display:flex;
+
+justify-content:flex-end;
+
+align-items:center;
+
+min-height:72px;
+
+}
+
+/* ======================================================
+   MATERIAL
+====================================================== */
+
+::ng-deep .mat-mdc-paginator{
+
+background:transparent;
+
+}
+
+::ng-deep .mat-mdc-paginator-container{
+
+min-height:auto;
+
+padding:0;
+
+justify-content:space-between;
+
+}
+
+/* rows per page */
+
+::ng-deep .mat-mdc-paginator-page-size{
+
+margin-right:30px;
+
+}
+
+/* dropdown */
+
+::ng-deep .mat-mdc-select{
+
+border-radius:10px;
+
+}
+
+/* buttons */
+
+::ng-deep .mat-mdc-icon-button{
+
+width:36px;
+
+height:36px;
+
+border-radius:10px;
+
+transition:.25s;
+
+}
+
+::ng-deep .mat-mdc-icon-button:hover{
+
+background:#eef9f9;
+
+color:#44A1A3;
+
+}
+
+/* active colors */
+
+::ng-deep .mat-mdc-paginator-range-label{
+
+font-weight:500;
+
+color:#64748b;
+
+}
+
+/* ======================================================
+   DARK
+====================================================== */
+
+body.dark-theme .pagination-wrapper{
+
+background:#1E293B;
+
+border-color:#334155;
+
+}
+
+body.dark-theme ::ng-deep .mat-mdc-paginator{
+
+color:white;
+
+background:transparent;
+
+}
+
+body.dark-theme ::ng-deep .mat-mdc-paginator-range-label{
+
+color:#CBD5E1;
+
+}
+
+/* ======================================================
+   MOBILE
+====================================================== */
+
+@media(max-width:768px){
+
+.pagination-wrapper{
+
+padding:12px;
+
+}
+
+::ng-deep .mat-mdc-paginator-container{
+
+justify-content:center;
+
+row-gap:12px;
+
+}
+
+}

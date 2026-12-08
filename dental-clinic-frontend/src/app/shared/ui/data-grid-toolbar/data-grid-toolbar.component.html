@@ -1,0 +1,76 @@
+<div class="toolbar">
+
+    <!-- Title -->
+    <div class="page-title">
+
+        <h2>{{ title }}</h2>
+
+        <p>{{ subtitle }}</p>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="toolbar-actions">
+
+        <div class="left-actions">
+
+            <button
+                *ngIf="showAddButton"
+                class="btn btn-primary"
+                (click)="addClicked()">
+
+                <span class="material-icons">add</span>
+
+                {{ addButtonText }}
+
+            </button>
+
+            <button
+                *ngIf="showExportButton"
+                class="btn btn-outline"
+                (click)="exportClicked()">
+
+                <span class="material-icons">download</span>
+
+                Export
+
+            </button>
+
+        </div>
+
+        <div class="right-actions">
+
+            <div class="search-box">
+
+                <span class="material-icons">
+                    search
+                </span>
+
+                <input
+                    type="text"
+                    [(ngModel)]="searchText"
+                    (input)="onSearch(searchText)"
+                    [placeholder]="searchPlaceholder">
+
+            </div>
+
+            <select
+                *ngIf="filters.length"
+                [(ngModel)]="selectedFilter"
+                (change)="onFilter(selectedFilter)">
+
+                <option
+                    *ngFor="let item of filters"
+                    [value]="item">
+
+                    {{ item }}
+
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+</div>

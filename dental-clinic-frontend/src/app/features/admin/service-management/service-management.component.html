@@ -1,0 +1,96 @@
+<div class="service-management">
+  <app-card variant="elevated">
+    <!-- Header -->
+    <div class="header-row">
+      <h2>Services</h2>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-row">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="openAddDialog()"
+        [disabled]="dialogOpen"
+        class="add-btn">
+        <mat-icon>add</mat-icon> Add Service
+      </button>
+
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search</mat-label>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search services..." />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <div class="table-wrapper">
+        <app-skeleton-loader *ngIf="isLoading" [rows]="8"></app-skeleton-loader>
+
+        <table mat-table [dataSource]="dataSource" matSort>
+          <!-- ICON -->
+          <ng-container matColumnDef="icon">
+            <th mat-header-cell *matHeaderCellDef>Icon</th>
+            <td mat-cell *matCellDef="let service">
+              <span class="service-icon">{{ service.icon || '📋' }}</span>
+            </td>
+          </ng-container>
+
+          <!-- NAME -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+            <td mat-cell *matCellDef="let service">
+              <span class="service-name">{{ service.name }}</span>
+            </td>
+          </ng-container>
+
+          <!-- DESCRIPTION -->
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let service">
+              <span class="description-cell">{{ service.description || '—' }}</span>
+            </td>
+          </ng-container>
+
+          <!-- DURATION -->
+          <ng-container matColumnDef="duration">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Duration</th>
+            <td mat-cell *matCellDef="let service">{{ service.duration }} min</td>
+          </ng-container>
+
+          <!-- STATUS -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let service">
+              <span class="status-badge" [class.active]="service.isActive">
+                {{ service.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- ACTIONS -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let service">
+              <div class="action-buttons">
+                <button mat-icon-button color="primary" (click)="openEditDialog(service)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteService(service)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+                <mat-slide-toggle [checked]="service.isActive" (change)="toggleStatus(service)"></mat-slide-toggle>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <mat-paginator [pageSizeOptions]="[5,10,25]" showFirstLastButtons></mat-paginator>
+    </div>
+  </app-card>
+</div>

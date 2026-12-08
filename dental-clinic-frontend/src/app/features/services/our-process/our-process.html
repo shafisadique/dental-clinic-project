@@ -1,0 +1,142 @@
+<section class="our-process">
+
+    <div class="container">
+
+        <!--=========================================
+            SECTION HEADER
+        ==========================================-->
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                OUR PROCESS
+            </span>
+
+            <h2 class="section-title">
+
+                Simple Steps To
+
+                <span>Your Perfect Smile</span>
+
+            </h2>
+
+            <p class="section-description">
+
+                From consultation to your final smile, we ensure every step is
+                comfortable, transparent and personalized for your dental needs.
+
+            </p>
+
+        </div>
+
+        <!--=========================================
+            PROMOTION BANNERS
+        ==========================================-->
+
+        <div class="process-banners">
+
+            <div
+                class="process-banner"
+                *ngFor="let banner of banners">
+
+                <div class="banner-content">
+
+                    <span class="banner-tag">
+
+                        {{banner.title}}
+
+                    </span>
+
+                    <h3>
+
+                        {{banner.subtitle}}
+
+                    </h3>
+
+                    <p>
+
+                        {{banner.description}}
+
+                    </p>
+
+                    <button class="btn btn-secondary">
+
+                        {{banner.button}}
+
+                    </button>
+
+                </div>
+
+                <div class="banner-image">
+
+                    <img
+                        [src]="banner.image"
+                        [alt]="banner.subtitle">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--=========================================
+            PROCESS TIMELINE
+        ==========================================-->
+
+        <div class="process-timeline">
+
+            <div class="timeline-line"></div>
+
+            <div
+                class="process-step"
+                *ngFor="let step of steps">
+
+                <div class="step-number">
+
+                    {{step.number}}
+
+                </div>
+
+                <div class="step-icon">
+
+                    <i [class]="step.icon"></i>
+
+                </div>
+
+                <h4>
+
+                    {{step.title}}
+
+                </h4>
+
+                <p>
+
+                    {{step.description}}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!--=========================================
+            CTA
+        ==========================================-->
+
+        <div class="process-footer">
+
+            <a
+                routerLink="/appointment"
+                class="btn btn-primary">
+
+                Book Your Appointment
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

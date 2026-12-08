@@ -1,0 +1,79 @@
+<section class="services-section">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-tag">
+                OUR SERVICES
+            </span>
+
+            <h2 class="section-title">
+
+                Quality Care For
+
+                <span>Every Smile</span>
+
+            </h2>
+
+            <p class="section-description">
+
+                We offer comprehensive dental treatments using advanced
+                technology and personalized care to help you maintain a
+                healthy and confident smile.
+
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <article
+                class="service-card"
+                *ngFor="let service of services">
+
+                <div class="service-image">
+
+                    <img
+                        [src]="service.image"
+                        [alt]="service.title">
+
+                    <div class="service-icon">
+
+                        <i [class]="service.icon"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="service-content">
+
+                    <h3>
+
+                        {{service.title}}
+
+                    </h3>
+
+                    <p>
+
+                        {{service.description}}
+
+                    </p>
+
+                    <a href="#">
+
+                        Learn More
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>

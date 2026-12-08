@@ -1,0 +1,198 @@
+<section class="treatments-section">
+
+  <!-- ==========================================
+       BACKGROUND DECORATION
+  =========================================== -->
+
+  <div class="bg-decoration">
+
+    <span class="blur-circle circle-1"></span>
+    <span class="blur-circle circle-2"></span>
+    <span class="blur-circle circle-3"></span>
+
+    <div class="dots dots-left"></div>
+    <div class="dots dots-right"></div>
+
+    <div class="curve curve-1"></div>
+    <div class="curve curve-2"></div>
+
+  </div>
+
+  <div class="container">
+
+    <!-- ==========================================
+         SECTION HEADER
+    =========================================== -->
+
+    <div class="section-header animate-on-scroll">
+
+      <span class="section-tag">
+        OUR TREATMENTS
+      </span>
+
+      <h2>
+        Advanced Dental <span class="text-accent">Care Solutions</span>
+      </h2>
+
+      <p>
+        From preventive dentistry to complete smile transformations,
+        we provide modern treatments using the latest technology,
+        experienced specialists, and personalized care.
+      </p>
+
+    </div>
+
+    <!-- ==========================================
+         STATISTICS
+    =========================================== -->
+
+    <div class="stats-wrapper animate-on-scroll">
+
+      <div class="stat-card">
+
+        <i class="fa-solid fa-tooth"></i>
+
+        <h3>20+</h3>
+
+        <p>Treatments</p>
+
+      </div>
+
+      <div class="stat-card">
+
+        <i class="fa-solid fa-face-smile"></i>
+
+        <h3>15K+</h3>
+
+        <p>Happy Patients</p>
+
+      </div>
+
+      <div class="stat-card">
+
+        <i class="fa-solid fa-user-doctor"></i>
+
+        <h3>25+</h3>
+
+        <p>Dental Experts</p>
+
+      </div>
+
+      <div class="stat-card">
+
+        <i class="fa-solid fa-award"></i>
+
+        <h3>99%</h3>
+
+        <p>Success Rate</p>
+
+      </div>
+
+    </div>
+
+    <!-- ==========================================
+         FEATURED TREATMENT
+    =========================================== -->
+
+    <div class="featured-treatment animate-on-scroll">
+
+      <div class="featured-image">
+
+        <img
+          src="assets/aligners.png"
+          alt="Invisible Aligners">
+
+        <div class="badge">
+
+          Most Popular
+
+        </div>
+
+      </div>
+
+      <div class="featured-content">
+
+        <span class="mini-title">
+
+          Featured Treatment
+
+        </span>
+
+        <h3>
+
+          Invisible Clear Aligners
+
+        </h3>
+
+        <p>
+
+          Straighten your teeth comfortably using advanced
+          clear aligner technology without traditional metal braces.
+
+        </p>
+
+        <ul>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Digital Smile Planning
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Nearly Invisible Appearance
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Comfortable & Removable
+          </li>
+
+          <li>
+            <i class="fa-solid fa-circle-check"></i>
+            Faster Recovery
+          </li>
+
+        </ul>
+
+        <a href="#" class="btn btn-primary">
+
+          Book Consultation
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- ==========================================
+         TREATMENT GRID
+    =========================================== -->
+
+<!-- Treatment Grid -->
+<div class="treatments-grid">
+  <div class="card treatment-card" *ngFor="let item of treatments">
+    <div class="card-image">
+      <img [src]="item.image" [alt]="item.title">
+      <span class="card-badge" *ngIf="item.badge">{{ item.badge }}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-icon">
+        <i [class]="item.icon"></i>
+      </div>
+      <h4 class="card-title">{{ item.title }}</h4>
+      <p class="card-text">{{ item.description }}</p>
+      <div class="card-footer">
+        <!-- <span><i class="fa-regular fa-clock"></i> {{ item.duration }}</span> -->
+        <a href="javascript:void(0)">
+          Learn More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+
+</section>

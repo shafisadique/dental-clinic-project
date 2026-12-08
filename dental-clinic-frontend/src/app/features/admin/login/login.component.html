@@ -1,0 +1,306 @@
+<div class="login-page">
+
+    <!-- ========================================= -->
+    <!-- LEFT PANEL - Premium Brand Experience -->
+    <!-- ========================================= -->
+
+    <div class="left-panel">
+
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <div class="overlay"></div>
+
+        <div class="content">
+
+            <!-- Logo -->
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 12L7 12M12 7L12 12M17 12L22 12M12 17L12 22M12 2L12 7M7 7L12 12M17 7L12 12M7 17L12 12M17 17L12 12" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Dental Clinic</h1>
+                    <p>Dental Clinic Management</p>
+                </div>
+            </div>
+
+            <!-- Hero Section -->
+
+            <div class="hero">
+                <div class="badge">✨  Trusted Dental Care</div>
+                <h2>
+                    Your Smile Is
+                    <span class="gradient-text">Our Concern</span>
+                </h2>
+                <p>
+                    All-in-one platform for appointment scheduling, patient management,
+                    billing, inventory, and analytics — designed for modernDental Clinic.
+                </p>
+            </div>
+
+            <!-- Stats -->
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Clinics Trust Us</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support</span>
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+
+            <div class="bottom-actions">
+
+                <!-- <button
+                    class="action-btn action-demo"
+                    (click)="loginAsDemo()">
+
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+
+                    Try Demo
+
+                </button> -->
+
+                <!-- <button
+                    class="action-btn action-purchase"
+                    (click)="buyNow()">
+
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+
+                    Purchase Now
+
+                </button> -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- RIGHT PANEL - Login Form -->
+    <!-- ========================================= -->
+
+    <div class="right-panel">
+
+        <div class="login-card">
+
+            <!-- Welcome -->
+
+            <div class="login-header">
+
+                <div class="welcome-badge">Welcome back</div>
+
+                <h2>Sign In</h2>
+
+                <p class="subtitle">
+                    Enter your credentials to access your clinic dashboard
+                </p>
+
+            </div>
+
+            <!-- Form -->
+
+            <form (ngSubmit)="login()" class="login-form">
+
+                <!-- Email -->
+
+                <mat-form-field
+                    appearance="outline"
+                    class="full-width">
+
+                    <mat-label>Email Address</mat-label>
+
+                    <input
+                        matInput
+                        type="email"
+                        [(ngModel)]="email"
+                        name="email"
+                        placeholder="admin@clinic.com"
+                        required>
+
+                    <mat-icon matPrefix>
+                        email
+                    </mat-icon>
+
+                </mat-form-field>
+
+                <!-- Password -->
+
+                <mat-form-field
+                    appearance="outline"
+                    class="full-width">
+
+                    <mat-label>Password</mat-label>
+
+                    <input
+                        matInput
+                        [type]="hidePassword ? 'password' : 'text'"
+                        [(ngModel)]="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+
+                    <mat-icon matPrefix>
+                        lock
+                    </mat-icon>
+
+                    <button
+                        mat-icon-button
+                        matSuffix
+                        type="button"
+                        (click)="hidePassword=!hidePassword">
+
+                        <mat-icon>
+                            {{hidePassword ? 'visibility_off' : 'visibility'}}
+                        </mat-icon>
+
+                    </button>
+
+                </mat-form-field>
+
+                <!-- Options -->
+
+                <div class="form-options">
+
+                    <label class="checkbox-container">
+
+                        <input
+                            type="checkbox"
+                            [(ngModel)]="rememberMe"
+                            name="rememberMe">
+
+                        <span class="checkmark"></span>
+
+                        Remember me
+
+                    </label>
+
+                    <a
+                        class="forgot-link"
+                        (click)="forgotPassword()">
+
+                        Forgot password?
+
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    [disabled]="isLoading">
+
+                    <span *ngIf="!isLoading">Sign In</span>
+
+                    <span *ngIf="isLoading" class="spinner">
+                        <span class="spinner-dot"></span>
+                        <span class="spinner-dot"></span>
+                        <span class="spinner-dot"></span>
+                    </span>
+
+                </button>
+
+            </form>
+
+            <!-- Divider -->
+
+            <div class="divider">
+
+                <span>or continue with</span>
+
+            </div>
+
+            <!-- Demo Login -->
+
+            <!-- <button
+                class="demo-login-btn"
+                (click)="loginAsDemo()">
+
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+                    <path d="M2 12h20"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+
+                Try Demo Account
+
+            </button> -->
+
+            <!-- Demo Credentials Card -->
+
+            <!-- <div class="demo-credentials">
+
+                <div class="demo-credential">
+
+                    <span class="cred-label">Demo Email</span>
+
+                    <span class="cred-value">demo&#64;eyecare.com</span>
+
+                </div>
+
+                <div class="demo-credential">
+
+                    <span class="cred-label">Password</span>
+
+                    <span class="cred-value">demo123</span>
+
+                </div>
+
+            </div> -->
+
+            <!-- Purchase CTA -->
+
+            <!-- <div class="purchase-cta">
+
+                <p>
+                    <span class="cta-icon">🚀</span>
+                    Ready to own your ERP?
+                </p>
+
+                <button
+                    class="purchase-cta-btn"
+                    (click)="buyNow()">
+
+                    Get Started Today
+
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+
+                </button>
+
+            </div> -->
+
+        </div>
+
+    </div>
+
+</div>

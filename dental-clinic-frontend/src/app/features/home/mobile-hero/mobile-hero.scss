@@ -1,0 +1,969 @@
+/*==========================================================
+  MOBILE HERO
+==========================================================*/
+
+.mobile-hero{
+
+    position:relative;
+
+    background:#fff;
+
+    overflow:visible;
+
+}
+.hero-slider{
+    position:relative;
+    height:600px;
+    overflow:visible;
+}
+
+/*==========================================================
+  HERO SLIDER
+==========================================================*/
+
+.mobile-swiper{
+    width:100%;
+    height:600px;
+    display:block;
+}
+
+swiper-slide{
+    width:100%;
+    height:600px;
+}
+
+/*==========================================================
+  IMAGE
+==========================================================*/
+.hero-slide{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+.hero-slide img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+}
+
+/*==========================================================
+  OVERLAY
+==========================================================*/
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(10,61,98,.08),
+        rgba(10,61,98,.18),
+        rgba(10,61,98,.55),
+        rgba(10,61,98,.86)
+    );
+
+}
+
+/*==========================================================
+  HERO CONTENT
+==========================================================*/
+
+.hero-content{
+
+    position:absolute;
+
+    left:22px;
+
+    right:22px;
+
+    bottom:110px;
+
+    z-index:10;
+
+}
+
+/*==========================================================
+  TEXT
+==========================================================*/
+
+.hero-text{
+
+    animation:fadeUp .7s ease;
+
+}
+
+.hero-subtitle{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:#fff;
+
+    font-size:.80rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+}
+
+.hero-subtitle::before{
+
+    content:"";
+
+    width:34px;
+
+    height:2px;
+
+    border-radius:20px;
+
+    background:#2EC5C0;
+
+}
+
+.hero-subtitle::after{
+
+    content:"";
+
+    width:34px;
+
+    height:2px;
+
+    border-radius:20px;
+
+    background:#2EC5C0;
+
+}
+
+.hero-text h1{
+
+    margin:0;
+
+    font-size:3rem;
+
+    line-height:1.05;
+
+    font-weight:700;
+
+    color:#fff;
+
+    text-shadow:0 8px 24px rgba(0,0,0,.35);
+
+}
+
+.hero-text h1 span{
+
+    display:block;
+
+    color:#2EC5C0;
+
+}
+
+/*==========================================================
+  BUTTON
+==========================================================*/
+
+.hero-buttons{
+
+    margin-top:28px;
+
+}
+
+.hero-buttons .btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    width:215px;
+
+    height:56px;
+
+    border-radius:60px;
+
+    background:linear-gradient(
+        135deg,
+        #0A3D62,
+        #0B61E6
+    );
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    box-shadow:
+    0 16px 35px rgba(11,97,230,.30);
+
+    transition:.35s;
+
+}
+
+.hero-buttons .btn:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.hero-buttons i{
+
+    transition:.3s;
+
+}
+
+.hero-buttons .btn:hover i{
+
+    transform:translateX(5px);
+
+}
+
+/*==========================================================
+  PAGINATION
+==========================================================*/
+
+.slider-pagination{
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:36px;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:10px;
+
+    z-index:20;
+
+}
+
+.slider-pagination span{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.45);
+
+    transition:.3s;
+
+}
+
+.slider-pagination span.active{
+
+    width:28px;
+
+    border-radius:20px;
+
+    background:#fff;
+
+}
+
+/*==========================================================
+  ANIMATION
+==========================================================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==========================================================
+  MOBILE
+==========================================================*/
+
+@media(max-width:480px){
+
+.hero-slider{
+
+height:600px;
+
+border-radius:0 0 34px 34px;
+
+}
+.hero-slide{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+.hero-slide img{
+    width:100%;
+    height:100%;
+}
+
+.hero-content{
+
+left:18px;
+
+right:18px;
+
+bottom:95px;
+
+}
+
+.hero-text h1{
+
+font-size:2.5rem;
+
+}
+
+.hero-subtitle{
+
+font-size:.72rem;
+
+letter-spacing:1.5px;
+
+}
+
+.hero-buttons .btn{
+
+width:100%;
+
+height:52px;
+
+font-size:14px;
+
+}
+
+}
+/*==========================================================
+  FLOATING STATS CARD
+==========================================================*/
+
+.hero-bottom-card{
+
+    position:absolute;
+
+    left:16px;
+
+    right:16px;
+
+    bottom:-72px;
+
+    z-index:30;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:12px;
+
+}
+
+/*==========================================================
+  STAT CARD
+==========================================================*/
+
+.hero-info{
+
+    position:relative;
+
+    background:#ffffff;
+
+    border-radius:22px;
+
+    padding:20px 12px 18px;
+
+    text-align:center;
+
+    box-shadow:
+        0 18px 40px rgba(18,43,70,.12);
+
+    transition:.35s;
+
+}
+
+.hero-info:hover{
+
+    transform:translateY(-6px);
+
+}
+
+/*==========================================================
+  ICON
+==========================================================*/
+
+.hero-info-icon{
+
+    width:58px;
+
+    height:58px;
+
+    margin:-48px auto 14px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff;
+
+    font-size:22px;
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.18);
+
+}
+
+/* first */
+
+.hero-info:nth-child(1) .hero-info-icon{
+
+    background:linear-gradient(
+        135deg,
+        #30C8C5,
+        #1A9AA4
+    );
+
+}
+
+/* second */
+
+.hero-info:nth-child(2) .hero-info-icon{
+
+    background:linear-gradient(
+        135deg,
+        #2D7DFF,
+        #0B57D0
+    );
+
+}
+
+/* third */
+
+.hero-info:nth-child(3) .hero-info-icon{
+
+    background:linear-gradient(
+        135deg,
+        #2FC6C4,
+        #16A2A7
+    );
+
+}
+
+/*==========================================================
+  NUMBER
+==========================================================*/
+
+.hero-info h3{
+
+    margin:0;
+
+    font-size:2rem;
+
+    line-height:1;
+
+    font-weight:700;
+
+    color:#18AEB7;
+
+}
+
+/* second card blue */
+
+.hero-info:nth-child(2) h3{
+
+    color:#1565E8;
+
+}
+
+/*==========================================================
+  LABEL
+==========================================================*/
+
+.hero-info span{
+
+    display:block;
+
+    margin-top:10px;
+
+    font-size:.92rem;
+
+    line-height:1.4;
+
+    color:#3C4656;
+
+    font-weight:500;
+
+}
+
+/*==========================================================
+  CARD SHADOW
+==========================================================*/
+
+.hero-info::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:22px;
+
+    pointer-events:none;
+
+
+}
+
+/*==========================================================
+  MOBILE
+==========================================================*/
+
+@media(max-width:480px){
+
+.hero-bottom-card{
+
+left:14px;
+
+right:14px;
+
+bottom:-68px;
+
+gap:10px;
+
+}
+
+.hero-info{
+
+padding:18px 8px 16px;
+
+border-radius:18px;
+
+}
+
+.hero-info-icon{
+
+width:52px;
+
+height:52px;
+
+margin:-42px auto 12px;
+
+font-size:19px;
+
+}
+
+.hero-info h3{
+
+font-size:1.65rem;
+
+}
+
+.hero-info span{
+
+font-size:.72rem;
+
+line-height:1.35;
+
+}
+
+}
+/*==========================================================
+  CONTENT SECTION
+==========================================================*/
+
+.hero-details{
+
+    position:relative;
+
+    margin-top:140px;
+
+    padding:0 20px 70px;
+
+    text-align:center;
+
+    z-index:2;
+
+}
+
+/*==========================================================
+  SUBTITLE
+==========================================================*/
+
+.hero-card-subtitle{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:#25B8BE;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+}
+
+.hero-card-subtitle::before,
+.hero-card-subtitle::after{
+
+    content:"";
+
+    width:34px;
+
+    height:2px;
+
+    background:#25B8BE;
+
+    opacity:.35;
+
+    border-radius:20px;
+
+}
+
+/*==========================================================
+  TITLE
+==========================================================*/
+
+.hero-card-title{
+
+    margin:0;
+
+    font-size:2.9rem;
+
+    line-height:1.08;
+
+    font-weight:700;
+
+    color:#0A2E63;
+
+}
+
+.hero-card-title span{
+
+    display:block;
+
+    color:#23B8BE;
+
+}
+
+/*==========================================================
+  DESCRIPTION
+==========================================================*/
+
+.hero-card-desc{
+
+    width:92%;
+
+    margin:24px auto 36px;
+
+    color:#6A7788;
+
+    font-size:1rem;
+
+    line-height:1.85;
+
+}
+
+/*==========================================================
+  BUTTONS
+==========================================================*/
+
+.hero-card-buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    margin-bottom:38px;
+
+}
+
+.hero-card-buttons .btn{
+
+    height:56px;
+
+    border-radius:50px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:.35s;
+
+}
+
+.hero-card-buttons .btn-primary{
+
+    color:#fff;
+
+    background:linear-gradient(
+        135deg,
+        #0A3D62,
+        #0B60E3
+    );
+
+    box-shadow:
+        0 18px 35px rgba(11,96,227,.28);
+
+}
+
+.hero-card-buttons .btn-primary:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.hero-card-buttons .btn-outline{
+
+    background:#fff;
+
+    border:2px solid #26BFC3;
+
+    color:#0A3D62;
+
+}
+
+.hero-card-buttons .btn-outline:hover{
+
+    background:#26BFC3;
+
+    color:#fff;
+
+}
+
+/*==========================================================
+  FEATURE STRIP
+==========================================================*/
+
+.hero-features{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    border:1px solid #E9EEF5;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    box-shadow:
+        0 14px 35px rgba(0,0,0,.06);
+
+}
+
+/*==========================================================
+  FEATURE
+==========================================================*/
+
+.hero-feature{
+
+    position:relative;
+
+    padding:22px 10px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    gap:10px;
+
+    transition:.35s;
+
+}
+
+.hero-feature:hover{
+
+    background:#F8FCFF;
+
+}
+
+.hero-feature:not(:last-child)::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:1px;
+
+    height:48px;
+
+    background:#E7EDF5;
+
+}
+
+/*==========================================================
+  ICON
+==========================================================*/
+
+.hero-feature i{
+
+    font-size:26px;
+
+    color:#0B61E6;
+
+}
+
+/*==========================================================
+  TEXT
+==========================================================*/
+
+.hero-feature span{
+
+    color:#2E3D55;
+
+    font-size:.82rem;
+
+    line-height:1.45;
+
+    font-weight:600;
+
+}
+
+/*==========================================================
+  MOBILE
+==========================================================*/
+
+@media(max-width:480px){
+
+.hero-details{
+
+margin-top:95px;
+
+padding:0 16px 60px;
+
+}
+
+.hero-card-title{
+
+font-size:2.45rem;
+
+}
+
+.hero-card-desc{
+
+width:100%;
+
+font-size:.94rem;
+
+line-height:1.75;
+
+margin:20px auto 30px;
+
+}
+
+.hero-card-buttons{
+
+gap:14px;
+
+margin-bottom:30px;
+
+}
+
+.hero-card-buttons .btn{
+
+height:52px;
+
+font-size:14px;
+
+}
+
+.hero-features{
+
+border-radius:18px;
+
+}
+
+.hero-feature{
+
+padding:18px 6px;
+
+}
+
+.hero-feature i{
+
+font-size:22px;
+
+}
+
+.hero-feature span{
+
+font-size:.72rem;
+
+line-height:1.35;
+
+}
+
+.hero-feature:not(:last-child)::after{
+
+height:38px;
+
+}
+
+}

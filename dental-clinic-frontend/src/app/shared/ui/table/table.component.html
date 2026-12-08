@@ -1,0 +1,99 @@
+<div class="table-card">
+
+    <div class="table-scroll">
+
+        <table
+            mat-table
+            [dataSource]="dataSource"
+            matSort
+            (matSortChange)="sortChange.emit($event)">
+
+            <!-- Dynamic Columns -->
+
+            <ng-container
+                *ngFor="let column of columns"
+                [matColumnDef]="column.key">
+
+                <th
+                    mat-header-cell
+                    *matHeaderCellDef
+                    mat-sort-header
+                    [disabled]="!column.sortable">
+
+                    {{column.label}}
+
+                </th>
+
+                <td
+                    mat-cell
+                    *matCellDef="let row">
+
+                    <ng-container
+                        *ngIf="cellTemplates[column.key]; else defaultCell">
+
+                        <ng-container
+                            *ngTemplateOutlet="
+                                cellTemplates[column.key];
+                                context:{ $implicit: row }">
+
+                        </ng-container>
+
+                    </ng-container>
+
+                    <ng-template #defaultCell>
+
+                        {{row[column.key]}}
+
+                    </ng-template>
+
+                </td>
+
+            </ng-container>
+
+            <!-- Actions -->
+
+            <ng-container
+                *ngIf="actionsTemplateRef"
+                matColumnDef="actions">
+
+                <th
+                    mat-header-cell
+                    *matHeaderCellDef>
+
+                    Actions
+
+                </th>
+
+                <td
+                    mat-cell
+                    *matCellDef="let row">
+
+                    <ng-container
+                        *ngTemplateOutlet="
+                            actionsTemplateRef;
+                            context:{ $implicit: row }">
+
+                    </ng-container>
+
+                </td>
+
+            </ng-container>
+
+            <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns; sticky:true">
+
+            </tr>
+
+            <tr
+                mat-row
+                *matRowDef="let row; columns: displayedColumns"
+                (click)="rowClick.emit(row)">
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,96 @@
+<div class="revenue-card">
+
+    <div class="card-header">
+
+        <div>
+
+            <h3>Revenue Overview</h3>
+
+            <h2>{{revenue}}</h2>
+
+            <p>Total Revenue</p>
+
+        </div>
+
+        <div class="header-right">
+
+            <button class="period-btn">
+
+                {{selectedPeriod}}
+
+                <span>⌄</span>
+
+            </button>
+
+            <div class="growth">
+
+                ↑ {{growth}}
+
+            </div>
+
+            <small>vs last month</small>
+
+        </div>
+
+    </div>
+
+    <div class="chart">
+
+        <svg viewBox="0 0 420 180" preserveAspectRatio="none">
+
+            <defs>
+
+                <linearGradient id="fillGradient" x1="0" y1="0" x2="0" y2="1">
+
+                    <stop offset="0%" stop-color="#44A1A3" stop-opacity=".35"/>
+
+                    <stop offset="100%" stop-color="#44A1A3" stop-opacity="0"/>
+
+                </linearGradient>
+
+            </defs>
+
+            <!-- Area -->
+
+            <path
+                d="M0 150
+                   C40 150 60 120 100 105
+                   C130 95 155 145 190 120
+                   C230 90 260 100 300 70
+                   C340 55 375 45 420 48
+                   L420 180
+                   L0 180 Z"
+                fill="url(#fillGradient)">
+            </path>
+
+            <!-- Line -->
+
+            <path
+                d="M0 150
+                   C40 150 60 120 100 105
+                   C130 95 155 145 190 120
+                   C230 90 260 100 300 70
+                   C340 55 375 45 420 48"
+                fill="none"
+                stroke="#44A1A3"
+                stroke-width="4"
+                stroke-linecap="round">
+            </path>
+
+        </svg>
+
+        <div class="labels">
+
+            <span>Week 1</span>
+
+            <span>Week 2</span>
+
+            <span>Week 3</span>
+
+            <span>Week 4</span>
+
+        </div>
+
+    </div>
+
+</div>

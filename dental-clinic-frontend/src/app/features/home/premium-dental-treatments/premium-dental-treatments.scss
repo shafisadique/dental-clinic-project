@@ -1,0 +1,1504 @@
+// ======================================================
+// PREMIUM DENTAL TREATMENTS
+// PART 1
+// ======================================================
+
+.treatments-section{
+
+    position:relative;
+    overflow:hidden;
+    background:var(--white);
+    padding:var(--section-padding) 0;
+
+}
+
+// ======================================================
+// BACKGROUND
+// ======================================================
+
+.bg-decoration{
+
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+
+}
+
+.blur-circle{
+
+    position:absolute;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.30;
+
+}
+
+.circle-1{
+
+    width:420px;
+    height:420px;
+
+    left:-180px;
+    top:-150px;
+
+    background:rgba(var(--secondary-rgb),.22);
+
+}
+
+.circle-2{
+
+    width:360px;
+    height:360px;
+
+    right:-120px;
+    top:120px;
+
+    background:rgba(var(--primary-rgb),.10);
+
+}
+
+.circle-3{
+
+    width:320px;
+    height:320px;
+
+    left:45%;
+    bottom:-100px;
+
+    background:rgba(var(--secondary-rgb),.18);
+
+}
+
+.dots{
+
+    position:absolute;
+
+    width:120px;
+    height:120px;
+
+    background-image:
+    radial-gradient(
+    rgba(var(--secondary-rgb),.35) 2px,
+    transparent 2px);
+
+    background-size:18px 18px;
+
+}
+
+.dots-left{
+
+    left:100px;
+    top:180px;
+
+}
+
+.dots-right{
+
+    right:80px;
+    bottom:180px;
+
+}
+
+.curve{
+
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(var(--secondary-rgb),.10);
+
+}
+
+.curve-1{
+
+    width:700px;
+    height:700px;
+
+    right:-320px;
+    top:80px;
+
+}
+
+.curve-2{
+
+    width:900px;
+    height:900px;
+
+    left:-500px;
+    bottom:-520px;
+
+}
+
+// ======================================================
+// CONTAINER
+// ======================================================
+
+.treatments-section .container{
+
+    position:relative;
+    z-index:2;
+
+}
+
+// ======================================================
+// HEADER
+// ======================================================
+
+.section-header{
+
+    max-width:760px;
+    margin:auto;
+    text-align:center;
+    margin-bottom:70px;
+
+}
+
+.section-header h2{
+
+    margin-bottom:18px;
+
+}
+
+.section-header p{
+
+    max-width:650px;
+    margin:auto;
+
+}
+
+.section-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:10px 28px;
+
+    border-radius:50px;
+
+    background:var(--secondary-light);
+
+    color:var(--secondary);
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    margin-bottom:22px;
+
+}
+
+.section-tag::before,
+.section-tag::after{
+
+    content:'';
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:var(--secondary);
+
+}
+
+// ======================================================
+// STATS
+// ======================================================
+
+.stats-wrapper{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+
+    margin-bottom:80px;
+
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,.82);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:26px;
+
+    padding:35px 20px;
+
+    text-align:center;
+
+    border:1px solid rgba(var(--primary-rgb),.05);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:var(--transition-smooth);
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.stat-card i{
+
+    width:70px;
+    height:70px;
+
+    margin:auto auto 18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary-light),
+        #ffffff
+    );
+
+    color:var(--secondary);
+
+    font-size:28px;
+
+}
+
+.stat-card h3{
+
+    font-size:2rem;
+
+    color:var(--primary);
+
+    margin-bottom:8px;
+
+}
+
+.stat-card p{
+
+    margin:0;
+
+}
+
+// ======================================================
+// FEATURED SECTION
+// ======================================================
+
+.featured-treatment{
+
+    display:grid;
+
+    grid-template-columns:480px 1fr;
+
+    gap:60px;
+
+    align-items:center;
+
+    margin-bottom:90px;
+
+}
+
+.featured-image{
+
+    position:relative;
+
+}
+
+.featured-image img{
+
+    width:100%;
+
+    border-radius:32px;
+
+    object-fit:cover;
+
+    box-shadow:var(--shadow-premium);
+
+}
+
+.badge{
+
+    position:absolute;
+
+    top:25px;
+    left:25px;
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary),
+        var(--primary)
+    );
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:50px;
+
+    font-size:.8rem;
+
+    font-weight:600;
+
+}
+
+.featured-content{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.mini-title{
+
+    color:var(--secondary);
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+}
+
+.featured-content h3{
+
+    margin-bottom:20px;
+
+}
+
+.featured-content p{
+
+    margin-bottom:30px;
+
+}
+
+.featured-content ul{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+    margin-bottom:35px;
+
+}
+
+.featured-content li{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-size:.95rem;
+
+}
+
+.featured-content li i{
+
+    color:var(--secondary);
+
+    font-size:18px;
+
+}
+// ======================================================
+// PREMIUM DENTAL TREATMENTS
+// PART 3 - TREATMENT GRID & CARDS
+// ======================================================
+
+// =======================================
+// TREATMENT GRID
+// =======================================
+
+.treatments-grid{
+
+    display:flex;
+
+    gap:24px;
+
+    overflow-x:auto;
+
+    overflow-y:hidden;
+
+    scroll-snap-type:x mandatory;
+
+    padding-bottom:10px;
+
+    -webkit-overflow-scrolling:touch;
+
+}
+// =======================================
+// CARD
+// =======================================
+
+.treatment-card{
+
+    flex:0 0 320px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow-sm);
+
+    scroll-snap-align:start;
+
+    transition:var(--transition-smooth);
+
+}
+
+.treatment-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:var(--shadow-premium);
+
+    border-color:rgba(var(--secondary-rgb),.20);
+
+}
+
+// =======================================
+// IMAGE
+// =======================================
+
+.card-image{
+
+    position:relative;
+
+    aspect-ratio:16/10;
+
+    overflow:hidden;
+
+}
+.card-content{
+
+    padding:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+.card-icon{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:14px;
+
+    font-size:1rem;
+
+}
+.treatment-card .card-title{
+
+    font-size:1.15rem;
+
+    line-height:1.35;
+
+}
+.card-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:auto;
+
+    font-size:.82rem;
+
+}
+
+@media(max-width:768px){
+
+.treatment-card{
+
+    flex:0 0 270px;
+
+}
+
+.card-content{
+
+    padding:16px;
+
+}
+
+}
+
+.card-image img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:1s;
+
+}
+
+.treatment-card:hover .card-image img{
+
+    transform:scale(1.12);
+
+}
+
+// =======================================
+// SHINE EFFECT
+// =======================================
+
+.card-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:60%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.45),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+
+    z-index:2;
+
+}
+
+.treatment-card:hover .card-image::before{
+
+    animation:cardShine .9s;
+
+}
+
+@keyframes cardShine{
+
+    100%{
+
+        left:170%;
+
+    }
+
+}
+
+// =======================================
+// BADGE
+// =======================================
+
+.card-badge{
+
+    position:absolute;
+
+    top:18px;
+    left:18px;
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary),
+        var(--primary)
+    );
+
+    color:white;
+
+    padding:8px 16px;
+
+    border-radius:40px;
+
+    font-size:.78rem;
+
+    font-weight:600;
+
+    z-index:3;
+
+}
+
+// =======================================
+// CONTENT
+// =======================================
+
+.card-content{
+
+    position:relative;
+
+    padding:28px;
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+// =======================================
+// ICON
+// =======================================
+
+.card-icon{
+
+    width:72px;
+    height:72px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:22px;
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary-light),
+        #ffffff
+    );
+
+    color:var(--secondary);
+
+    font-size:28px;
+
+    margin-bottom:22px;
+
+    transition:var(--transition-smooth);
+
+}
+
+.treatment-card:hover .card-icon{
+
+    background:linear-gradient(
+        135deg,
+        var(--secondary),
+        var(--primary)
+    );
+
+    color:white;
+
+    transform:rotate(-10deg) scale(1.08);
+
+}
+
+// =======================================
+// TITLE
+// =======================================
+
+.card-content h4{
+
+    margin-bottom:14px;
+
+    transition:.35s;
+
+}
+
+.treatment-card:hover h4{
+
+    color:var(--secondary);
+
+}
+
+// =======================================
+// DESCRIPTION
+// =======================================
+
+.card-content p{
+
+    margin-bottom:28px;
+
+    line-height:1.8;
+
+    flex:1;
+
+}
+
+// =======================================
+// FOOTER
+// =======================================
+
+.card-footer{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-top:auto;
+
+    padding-top:22px;
+
+    border-top:1px solid rgba(var(--primary-rgb),.08);
+
+}
+
+// =======================================
+// DURATION
+// =======================================
+
+.card-footer span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:.88rem;
+
+    color:var(--text-secondary);
+
+}
+
+.card-footer span i{
+
+    color:var(--secondary);
+
+}
+
+// =======================================
+// BUTTON
+// =======================================
+
+.card-footer a{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.card-footer a i{
+
+    transition:.35s;
+
+}
+
+.treatment-card:hover .card-footer a{
+
+    color:var(--secondary);
+
+}
+
+.treatment-card:hover .card-footer a i{
+
+    transform:translateX(6px);
+
+}
+
+// =======================================
+// PREMIUM GLOW
+// =======================================
+
+.treatment-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:28px;
+
+    padding:1px;
+
+    background:linear-gradient(
+        135deg,
+        rgba(var(--secondary-rgb),.25),
+        transparent,
+        rgba(var(--primary-rgb),.18)
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.treatment-card:hover::after{
+
+    opacity:1;
+
+}
+// ======================================================
+// PREMIUM DENTAL TREATMENTS
+// PART 4 - RESPONSIVE & ANIMATIONS
+// ======================================================
+
+// =======================================
+// FEATURED IMAGE ANIMATION
+// =======================================
+
+.featured-image{
+
+    overflow:hidden;
+    border-radius:32px;
+
+}
+
+.featured-image img{
+
+    transition:transform .8s ease;
+
+}
+
+.featured-treatment:hover .featured-image img{
+
+    transform:scale(1.05);
+
+}
+
+// =======================================
+// BUTTON HOVER
+// =======================================
+
+.featured-content .btn{
+
+    align-self:flex-start;
+
+}
+
+// =======================================
+// FLOATING ANIMATION
+// =======================================
+
+@keyframes floating{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+.featured-image{
+
+    animation:floating 6s ease-in-out infinite;
+
+}
+
+// =======================================
+// FADE UP
+// =======================================
+
+.animate-on-scroll{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+// =======================================
+// STAGGER ANIMATION
+// =======================================
+
+.treatment-card:nth-child(1){
+
+    animation-delay:.1s;
+
+}
+
+.treatment-card:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+.treatment-card:nth-child(3){
+
+    animation-delay:.3s;
+
+}
+
+.treatment-card:nth-child(4){
+
+    animation-delay:.4s;
+
+}
+
+.treatment-card:nth-child(5){
+
+    animation-delay:.5s;
+
+}
+
+.treatment-card:nth-child(6){
+
+    animation-delay:.6s;
+
+}
+// In your treatments component SCSS
+.treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+
+  @media (max-width: 768px) {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 4px 18px 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+
+    .card {
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+// =======================================
+// TABLET
+// =======================================
+
+@media(max-width:1200px){
+
+.featured-treatment{
+
+grid-template-columns:1fr;
+
+gap:50px;
+
+}
+
+.featured-image{
+
+max-width:650px;
+
+margin:auto;
+
+}
+
+.treatments-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.stats-wrapper{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+// =======================================
+// TABLET SMALL
+// =======================================
+
+@media(max-width:992px){
+
+.section-header{
+
+margin-bottom:50px;
+
+}
+
+.featured-treatment{
+
+margin-bottom:70px;
+
+}
+
+.featured-content{
+
+text-align:center;
+
+align-items:center;
+
+}
+
+.featured-content .btn{
+
+align-self:center;
+
+}
+
+.featured-content ul{
+
+grid-template-columns:1fr;
+
+text-align:left;
+
+}
+
+.card-image{
+
+height:220px;
+
+}
+
+}
+
+/* ==========================================================
+   MOBILE
+==========================================================*/
+
+/* ==========================================================
+   MOBILE (UPDATED)
+========================================================== */
+
+@media (max-width: 768px) {
+
+  .treatments-section {
+    padding: 55px 0;
+  }
+
+  /*--------------------------
+  HEADER
+  --------------------------*/
+
+  .section-header {
+    margin-bottom: 35px;
+    padding: 0 18px;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .section-header p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /*--------------------------
+  STATS
+  --------------------------*/
+
+  .stats-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    padding: 6px 18px 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 45px;
+  }
+
+  .stats-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stat-card {
+    min-width: 160px;
+    flex: 0 0 auto;
+    padding: 22px 18px;
+    border-radius: 22px;
+    scroll-snap-align: start;
+  }
+
+  .stat-card i {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .stat-card p {
+    font-size: 0.82rem;
+  }
+
+  /*--------------------------
+  FEATURED
+  --------------------------*/
+
+  .featured-treatment {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 45px;
+  }
+
+  .featured-image {
+    border-radius: 22px;
+  }
+
+  .featured-image img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 22px;
+  }
+
+  .badge {
+    top: 14px;
+    left: 14px;
+    font-size: 0.70rem;
+    padding: 7px 14px;
+  }
+
+  .featured-content {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .featured-content h3 {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+
+  .featured-content p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .featured-content ul {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .featured-content li {
+    font-size: 0.92rem;
+  }
+
+  .featured-content .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /*--------------------------
+  ✅ TREATMENTS GRID – FIXED
+  --------------------------*/
+
+  .treatments-grid {
+    display: flex;
+    flex-wrap: nowrap;           // ✅ Prevent wrapping
+    overflow-x: auto;
+    gap: 18px;
+    padding: 4px 18px 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .treatments-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .treatment-card {
+    flex: 0 0 280px;            // ✅ Fixed width (not auto)
+    min-width: unset;            // ✅ Remove min-width
+    max-width: 280px;            // ✅ Prevent stretching
+    scroll-snap-align: start;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .card-image {
+    height: 180px;              // ✅ Fixed height for consistency
+    overflow: hidden;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-content h4 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .card-content p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;      // ✅ Limit to 3 lines
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(var(--primary-rgb), 0.08);
+  }
+
+  .card-footer span {
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-footer a {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .card-badge {
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    top: 12px;
+    left: 12px;
+  }
+
+}
+
+/* ==========================================================
+SMALL MOBILE
+==========================================================*/
+
+@media(max-width:480px){
+
+.section-header{
+
+padding:0 14px;
+
+}
+
+.section-header h2{
+
+font-size:1.8rem;
+
+}
+
+.section-header p{
+
+font-size:.88rem;
+
+}
+
+.stats-wrapper{
+
+padding:0 14px;
+
+}
+
+.stat-card{
+
+min-width:145px;
+
+padding:18px 14px;
+
+}
+
+.treatments-grid{
+
+padding:0 14px;
+
+}
+
+.treatment-card{
+
+min-width:280px;
+
+}
+
+.card-image{
+
+height:170px;
+
+}
+
+.featured-image img{
+
+height:220px;
+
+}
+
+.featured-content h3{
+
+font-size:1.45rem;
+
+}
+
+.card-content{
+
+padding:18px;
+
+}
+
+.card-content h4{
+
+font-size:1rem;
+
+}
+
+.card-content p{
+
+font-size:.84rem;
+
+}
+
+.card-footer{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:8px;
+
+}
+
+}
+
+// =======================================
+// EXTRA POLISH
+// =======================================
+
+.treatment-card,
+.stat-card,
+.featured-image{
+
+will-change:transform;
+
+}
+
+.treatment-card:hover{
+
+cursor:pointer;
+
+}
+
+.featured-content li{
+
+transition:.3s;
+
+}
+
+.featured-content li:hover{
+
+transform:translateX(6px);
+
+color:var(--secondary);
+
+}
+
+.card-footer a{
+
+position:relative;
+
+}
+
+.card-footer a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+bottom:-4px;
+
+width:0;
+
+height:2px;
+
+background:var(--secondary);
+
+transition:.35s;
+
+}
+
+.card-footer a:hover::after{
+
+width:100%;
+
+}

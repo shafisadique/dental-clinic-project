@@ -1,0 +1,103 @@
+<div class="time-selection">
+
+  <div class="selection-header">
+    <span class="step-indicator">STEP 3 OF 5</span>
+    <h2>Select Time Slot</h2>
+    <p class="subtitle">
+      Available time slots for <strong>{{ getFormattedDate() || '...' }}</strong>
+    </p>
+  </div>
+
+  <div class="time-slots-wrapper">
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-state">
+      <i class="fa-regular fa-spinner fa-spin"></i> Loading time slots...
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="errorMessage && !isLoading" class="error-state">
+      <i class="fa-regular fa-circle-exclamation"></i> {{ errorMessage }}
+    </div>
+
+    <!-- Morning -->
+    <div *ngIf="!isLoading && !errorMessage && getMorningSlots().length" class="time-group">
+      <h4 class="group-label">🌅 Morning</h4>
+      <div class="slots-grid">
+        <div
+          *ngFor="let slot of getMorningSlots()"
+          class="slot"
+          [class.available]="slot.available"
+          [class.unavailable]="!slot.available"
+          [class.selected]="selectedTime === slot.time"
+          (click)="selectTime(slot)"
+        >
+          {{ slot.time }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Afternoon -->
+    <div *ngIf="!isLoading && !errorMessage && getAfternoonSlots().length" class="time-group">
+      <h4 class="group-label">☀️ Afternoon</h4>
+      <div class="slots-grid">
+        <div
+          *ngFor="let slot of getAfternoonSlots()"
+          class="slot"
+          [class.available]="slot.available"
+          [class.unavailable]="!slot.available"
+          [class.selected]="selectedTime === slot.time"
+          (click)="selectTime(slot)"
+        >
+          {{ slot.time }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Evening -->
+    <div *ngIf="!isLoading && !errorMessage && getEveningSlots().length" class="time-group">
+      <h4 class="group-label">🌙 Evening</h4>
+      <div class="slots-grid">
+        <div
+          *ngFor="let slot of getEveningSlots()"
+          class="slot"
+          [class.available]="slot.available"
+          [class.unavailable]="!slot.available"
+          [class.selected]="selectedTime === slot.time"
+          (click)="selectTime(slot)"
+        >
+          {{ slot.time }}
+        </div>
+      </div>
+    </div>
+
+    <!-- No slots -->
+    <div *ngIf="!isLoading && !errorMessage && !timeSlots.length" class="no-slots">
+      <i class="fa-regular fa-clock"></i>
+      <p>No time slots available for this date.</p>
+    </div>
+
+  </div>
+
+  <!-- Legend -->
+  <div class="legend" *ngIf="!isLoading && !errorMessage && timeSlots.length">
+    <span><span class="dot available-dot"></span> Available</span>
+    <span><span class="dot unavailable-dot"></span> Unavailable</span>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button class="btn-back" (click)="onBack.emit()">
+      <i class="fa-solid fa-arrow-left"></i> Back
+    </button>
+    <button
+      class="btn-continue"
+      [class.disabled]="!selectedTime"
+      [disabled]="!selectedTime"
+      (click)="onNext.emit()"
+    >
+      Continue <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+
+</div>

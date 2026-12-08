@@ -1,0 +1,187 @@
+@use '../../../../../../styles/abstracts/variables' as *; 
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* ============================================
+   CARD
+============================================ */
+
+.chart-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  height: 100%;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* ============================================
+   HEADER
+============================================ */
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: var(--fs-heading-2);
+    font-weight: var(--fw-semibold);
+    color: var(--primary);
+  }
+}
+
+/* ============================================
+   PERIOD SELECT
+============================================ */
+
+.period-select {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-primary);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    border-color: var(--text-light);
+  }
+
+  &:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(var(--secondary-rgb), 0.12);
+  }
+}
+
+/* ============================================
+   CHART WRAPPER
+============================================ */
+
+.chart-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ============================================
+   APEX OVERRIDES
+============================================ */
+
+::ng-deep {
+  .apexcharts-legend {
+    padding-left: 8px !important;
+  }
+
+  .apexcharts-legend-series {
+    margin-right: 20px !important;
+  }
+
+  .apexcharts-tooltip {
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+
+}
+
+/* ============================================
+   DARK THEME
+============================================ */
+
+:host-context(body.dark-theme) {
+  .chart-card {
+    background: #1E293B;
+    border-color: #334155;
+    box-shadow: none;
+  }
+
+  .card-header h3 {
+    color: #F8FAFC;
+  }
+
+  .period-select {
+    background: #0F172A;
+    border-color: #334155;
+    color: #E2E8F0;
+
+    &:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(var(--secondary-rgb), 0.2);
+    }
+  }
+
+  ::ng-deep {
+    .apexcharts-text {
+      fill: #CBD5E1 !important;
+    }
+
+    .apexcharts-gridline {
+      stroke: #334155 !important;
+    }
+
+    .apexcharts-legend-text {
+      color: #CBD5E1 !important;
+    }
+
+    .apexcharts-tooltip {
+      background: #1E293B !important;
+      color: #F8FAFC !important;
+      border-color: #334155 !important;
+    }
+
+    .apexcharts-tooltip-title {
+      background: #0F172A !important;
+      border-color: #334155 !important;
+      color: #F8FAFC !important;
+    }
+  }
+}
+
+/* ============================================
+   RESPONSIVE (using mixins from _variables)
+============================================ */
+
+@include md {
+  .chart-card {
+    padding: 20px;
+  }
+  .card-header h3 {
+    font-size: var(--fs-heading-2);
+  }
+}
+
+@include sm {
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .period-select {
+    width: 100%;
+  }
+  .chart-card {
+    padding: 18px;
+  }
+}
+
+@include xs {
+  .chart-card {
+    padding: 16px;
+  }
+  .card-header h3 {
+    font-size: var(--fs-heading-3);
+  }
+}

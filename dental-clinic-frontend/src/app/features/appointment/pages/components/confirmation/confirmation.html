@@ -1,0 +1,172 @@
+<div class="confirmation">
+
+  <div class="selection-header">
+    <span class="step-indicator">STEP 4 OF 4</span>
+    <h2>Confirm Appointment</h2>
+    <p class="subtitle">
+      Please review your appointment details before confirming.
+    </p>
+  </div>
+
+  <!-- Success -->
+
+  @if (bookingSuccess) {
+
+    <div class="success-state">
+
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h3>Appointment Confirmed!</h3>
+
+      <p>
+        Your appointment has been booked successfully.
+      </p>
+
+      <div class="appointment-id">
+
+        <label>Appointment ID</label>
+
+        <span>{{ bookingId }}</span>
+
+      </div>
+
+      <div class="whats-next">
+
+        <i class="fa-solid fa-phone"></i>
+
+        <span>
+          Our clinic will contact you shortly to confirm your appointment.
+        </span>
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- Review -->
+
+  @if (!bookingSuccess) {
+
+    <div class="review-card">
+
+      <div class="review-section">
+
+        <h4>
+          <i class="fa-solid fa-tooth"></i>
+          Service Details
+        </h4>
+
+        <div class="review-item">
+          <label>Service</label>
+          <span>{{ bookingData?.service?.name || 'Not Selected' }}</span>
+        </div>
+
+        <div class="review-item">
+          <label>Duration</label>
+          <span>{{ bookingData?.service?.duration || 0 }} Minutes</span>
+        </div>
+
+      </div>
+
+      <div class="review-section">
+
+        <h4>
+          <i class="fa-solid fa-calendar-days"></i>
+          Appointment
+        </h4>
+
+        <div class="review-item">
+          <label>Date</label>
+
+          <span>
+            {{ bookingData?.date ? (bookingData.date | date:'fullDate') : 'Not Selected' }}
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="review-section">
+
+        <h4>
+          <i class="fa-solid fa-user"></i>
+          Patient Details
+        </h4>
+
+        <div class="review-item">
+          <label>Name</label>
+          <span>{{ bookingData?.patient?.name }}</span>
+        </div>
+
+        <div class="review-item">
+          <label>Phone</label>
+          <span>{{ bookingData?.patient?.phone }}</span>
+        </div>
+
+        <div class="review-item">
+          <label>Email</label>
+          <span>{{ bookingData?.patient?.email }}</span>
+        </div>
+
+        @if (bookingData?.patient?.message) {
+
+          <div class="review-item">
+
+            <label>Message</label>
+
+            <span>{{ bookingData.patient.message }}</span>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+    <div class="secure-note">
+
+      <i class="fa-solid fa-shield-halved"></i>
+
+      <div>
+
+        <strong>Secure Booking</strong>
+
+        <small>Your information is encrypted and secure.</small>
+
+      </div>
+
+    </div>
+
+    <div class="actions">
+
+      <button
+        class="btn-back"
+        (click)="onBack.emit()"
+        [disabled]="isSubmitting">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back
+
+      </button>
+
+      <button
+        class="btn-confirm"
+        (click)="confirmBooking()"
+        [disabled]="isSubmitting">
+
+        <i class="fa-solid fa-calendar-check"></i>
+
+        {{ isSubmitting ? 'Booking...' : 'Confirm Appointment' }}
+
+      </button>
+
+    </div>
+
+  }
+
+</div>

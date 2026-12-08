@@ -1,0 +1,84 @@
+<aside class="summary-sidebar">
+
+  <h3>
+    <i class="fa-solid fa-file-medical"></i>
+    Appointment Summary
+  </h3>
+
+  <div class="summary-item">
+    <label>SERVICE</label>
+
+    <span>
+      {{ bookingData?.service?.name || 'Not Selected' }}
+    </span>
+  </div>
+
+  <div class="summary-item">
+    <label>DATE</label>
+
+    <span>
+      {{
+        bookingData?.date
+          ? (bookingData.date | date:'mediumDate')
+          : 'Not Selected'
+      }}
+    </span>
+  </div>
+ 
+  <!-- <div class="summary-item">
+    <label>DURATION</label>
+
+    <span>
+      {{ bookingData?.service?.duration || 0 }} Minutes
+    </span>
+  </div> -->
+
+  <div class="summary-divider"></div>
+
+  <div class="summary-item">
+    <label>PATIENT</label>
+
+    <span>
+      {{ bookingData?.patient?.name || 'Not Provided' }}
+    </span>
+  </div>
+
+  <div class="summary-item">
+    <label>PHONE</label>
+
+    <span>
+      {{ bookingData?.patient?.phone || 'Not Provided' }}
+    </span>
+  </div>
+
+  <div class="summary-divider"></div>
+
+  <div class="priority-box">
+
+    <i class="fa-solid fa-heart"></i>
+
+    <strong>Your Smile Is Our Priority</strong>
+
+    <small>
+      We are committed to providing quality dental care.
+    </small>
+
+  </div>
+
+  <div class="secure-box">
+
+    <i class="fa-solid fa-shield-halved"></i>
+
+    <div>
+
+      <strong>Secure Booking</strong>
+
+      <small>
+        Your information is safe and encrypted.
+      </small>
+
+    </div>
+
+  </div>
+
+</aside>

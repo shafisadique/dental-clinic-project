@@ -1,0 +1,150 @@
+@use '../../../../../../styles/abstracts/variables' as *;   // adjust path
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.status-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  height: 430px;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+
+  h2 {
+    margin: 0;
+    font-size: var(--fs-heading-2);
+    font-weight: var(--fw-semibold);
+    color: var(--primary);
+  }
+}
+
+.menu-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--off-white);
+  font-size: 24px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: var(--border);
+  }
+}
+
+.chart-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+::ng-deep .apexcharts-canvas {
+  margin: auto;
+}
+
+::ng-deep .apexcharts-legend {
+  justify-content: center !important;
+  margin-top: 0px !important;
+}
+
+::ng-deep .apexcharts-legend-text {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
+::ng-deep .apexcharts-datalabel-label {
+  font-size: 14px !important;
+  fill: var(--text-light) !important;
+}
+
+::ng-deep .apexcharts-datalabel-value {
+  font-size: 34px !important;
+  font-weight: 700 !important;
+  fill: var(--primary) !important;
+}
+
+/* Dark Theme */
+:host-context(body.dark-theme) {
+  .status-card {
+    background: #1E293B;
+    border-color: #334155;
+    box-shadow: none;
+  }
+
+  .card-header h3 {
+    color: #F8FAFC;
+  }
+
+  .menu-btn {
+    background: #0F172A;
+    color: #CBD5E1;
+
+    &:hover {
+      background: #334155;
+    }
+  }
+
+  ::ng-deep {
+    .apexcharts-legend-text {
+      color: #CBD5E1 !important;
+    }
+    .apexcharts-datalabel-value {
+      fill: #F8FAFC !important;
+    }
+    .apexcharts-datalabel-label {
+      fill: #94A3B8 !important;
+    }
+  }
+}
+
+/* Responsive */
+@include md {
+  .status-card {
+    padding: 20px;
+  }
+}
+
+@include sm {
+  .status-card {
+    padding: 18px;
+    height: 360px;
+  }
+}
+
+@include xs {
+  .status-card {
+    padding: 16px;
+    height: 320px;
+  }
+  .menu-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+}

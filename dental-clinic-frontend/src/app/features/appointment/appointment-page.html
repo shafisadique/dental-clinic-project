@@ -1,0 +1,119 @@
+<section class="appointment-booking">
+
+  <!-- Hero Banner -->
+  <app-appointment-hero></app-appointment-hero>
+
+  <div class="container">
+    <div class="booking-card-wrapper">
+
+      <!-- Stepper -->
+      <app-stepper
+        [steps]="steps"
+        [currentStep]="currentStep">
+      </app-stepper>
+
+      <!-- Booking Content -->
+      <div class="booking-content">
+
+        <div class="booking-main">
+
+          <!-- ========================= -->
+          <!-- Step 1 : Service -->
+          <!-- ========================= -->
+
+          @if (currentStep === 1) {
+
+            @if (isLoadingServices) {
+
+              <div class="loading-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <span>Loading Services...</span>
+              </div>
+
+            } @else {
+
+              <app-service-selection
+                [services]="services"
+                [selectedService]="bookingData.service"
+                (serviceSelected)="onServiceSelected($event)"
+                (onNext)="nextStep()">
+              </app-service-selection>
+
+            }
+
+          }
+
+          <!-- ========================= -->
+          <!-- Step 2 : Date -->
+          <!-- ========================= -->
+
+          @if (currentStep === 2) {
+
+            <app-date-selection
+              [selectedDate]="bookingData.date"
+              (dateSelected)="onDateSelected($event)"
+              (onNext)="nextStep()"
+              (onBack)="previousStep()">
+            </app-date-selection>
+
+          }
+
+          <!-- ========================= -->
+          <!-- Step 3 : Patient Details -->
+          <!-- ========================= -->
+
+          @if (currentStep === 3) {
+
+            <app-patient-details
+              [patientData]="bookingData.patient"
+              (patientDataChange)="onPatientDetailsSubmitted($event)"
+              (onNext)="nextStep()"
+              (onBack)="previousStep()">
+            </app-patient-details>
+
+          }
+
+          <!-- ========================= -->
+          <!-- Step 4 : Confirmation -->
+          <!-- ========================= -->
+
+          @if (currentStep === 4) {
+
+            <app-confirmation
+              [bookingData]="bookingData"
+              [bookingSuccess]="bookingSuccess"
+              [bookingId]="bookingId"
+              [isSubmitting]="isSubmitting"
+              (onConfirm)="confirmBooking()"
+              (onBack)="previousStep()">
+            </app-confirmation>
+
+          }
+
+          <!-- Error -->
+          @if (bookingError) {
+
+            <div class="error-message">
+
+              <i class="fa-solid fa-circle-exclamation"></i>
+
+              <span>{{ bookingError }}</span>
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- Sidebar -->
+
+        <app-appointment-summary
+          [bookingData]="bookingData">
+        </app-appointment-summary>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>

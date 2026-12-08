@@ -1,0 +1,230 @@
+<!--==========================================================
+  CONTACT FORM SECTION – PREMIUM VERSION
+==========================================================-->
+
+<section class="contact-form-section">
+
+  <div class="container">
+
+    <div class="form-grid">
+
+      <!-- ====================
+           LEFT – FORM
+      ==================== -->
+
+      <div class="form-wrapper">
+
+        <!-- Section Tag -->
+        <div class="section-tag">GET IN TOUCH</div>
+
+        <!-- Heading -->
+        <h2 class="form-title">
+          Send Us a <span>Message</span>
+        </h2>
+
+        <p class="form-description">
+          Fill out the form below and our team will get back to you shortly.
+        </p>
+
+        <!-- Form -->
+        <form class="contact-form" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">
+                <i class="fa-regular fa-user"></i> Your Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="John Doe"
+                required
+                ngModel
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="email">
+                <i class="fa-regular fa-envelope"></i> Your Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="john@example.com"
+                required
+                ngModel
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">
+                <i class="fa-regular fa-phone"></i> Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+92 300 1234567"
+                ngModel
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="subject">
+                <i class="fa-regular fa-tag"></i> Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="How can we help?"
+                ngModel
+              >
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="message">
+              <i class="fa-regular fa-comment"></i> Your Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Write your message here..."
+              required
+              ngModel
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-secondary">
+            Send Message
+            <i class="fa-regular fa-paper-plane"></i>
+          </button>
+
+        </form>
+
+        <!-- Feature Badges -->
+        <div class="feature-badges">
+
+          <div class="badge">
+            <div class="badge-icon">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <h5>Quick Response</h5>
+              <span>We reply within 24 hours</span>
+            </div>
+          </div>
+
+          <div class="badge">
+            <div class="badge-icon">
+              <i class="fa-regular fa-shield-halved"></i>
+            </div>
+            <div>
+              <h5>100% Secure</h5>
+              <span>Your information is safe</span>
+            </div>
+          </div>
+
+          <div class="badge">
+            <div class="badge-icon">
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <div>
+              <h5>Trusted Clinic</h5>
+              <span>15,00+ happy patients</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ====================
+           RIGHT – OFFICE HOURS
+      ==================== -->
+
+      <div class="office-hours-wrapper">
+
+        <div class="office-hours-card">
+
+          <div class="card-header">
+            <i class="fa-regular fa-clock"></i>
+            <h3>Office Hours</h3>
+          </div>
+
+          <ul class="hours-list">
+
+            <li>
+              <span>Monday – Friday</span>
+              <strong>10:00 AM – 8:00 PM</strong>
+            </li>
+
+            <li>
+              <span>Saturday</span>
+              <strong>10:00 AM – 6:00 PM</strong>
+            </li>
+
+            <li class="closed-day">
+              <span>Sunday</span>
+              <strong>Closed</strong>
+            </li>
+
+          </ul>
+
+          <div class="emergency-note">
+            <i class="fa-regular fa-circle-exclamation"></i>
+            <p>Emergency appointments available on prior request.</p>
+          </div>
+
+        </div>
+
+        <!-- Immediate Assistance -->
+        <div class="assistance-card">
+
+          <div class="assistance-icon">
+            <i class="fa-regular fa-phone-volume"></i>
+          </div>
+
+          <h4>Need Immediate Assistance?</h4>
+
+          <p>
+            Call us directly for quick help or to book an emergency appointment.
+          </p>
+
+          <a href="tel:+923001234567" class="phone-link">
+            <i class="fa-solid fa-phone"></i>
+            +92 300 1234567
+          </a>
+
+          <a href="#" class="whatsapp-link">
+            <i class="fa-brands fa-whatsapp"></i>
+            WhatsApp Us
+          </a>
+
+        </div>
+
+        <!-- Smile Priority -->
+        <div class="smile-message">
+          <div class="smile-icon">
+            <i class="fa-regular fa-face-smile-beam"></i>
+          </div>
+          <h4>Your Smile Is Our Priority</h4>
+          <p>
+            We are committed to providing you with the best dental care
+            in a comfortable environment.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

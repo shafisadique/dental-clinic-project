@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+app-data-grid-toolbar {
+  display: block;
+  margin-bottom: 20px;
+}
+
+app-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 210px);
+  max-height: calc(100vh - 210px);
+  border-radius: 20px;
+  overflow: hidden;               /* card itself doesn't scroll */
+}
+
+/* Table wrapper – scrollable area */
+.table-wrapper {
+  flex: 1 1 auto;
+  overflow: auto;                 /* enables scroll when content overflows */
+  min-height: 0;                  /* flex override */
+}
+
+/* Table inside wrapper – takes full width */
+app-table {
+  display: block;
+  width: 100%;
+}
+
+/* Pagination – fixed at bottom, never shrinks */
+app-pagination {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Status Badges ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 95px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-confirmed {
+  background: #DCFCE7;
+  color: #15803D;
+}
+.status-pending {
+  background: #FEF3C7;
+  color: #B45309;
+}
+.status-completed {
+  background: #DBEAFE;
+  color: #1D4ED8;
+}
+.status-cancelled {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+.status-no-show {
+  background: #FDE68A;
+  color: #92400E;
+}
+.status-expired {
+  background: #E5E7EB;
+  color: #475569;
+}
+
+/* Dark theme */
+body.dark-theme .status-confirmed {
+  background: #14532D;
+  color: #BBF7D0;
+}
+body.dark-theme .status-pending {
+  background: #78350F;
+  color: #FCD34D;
+}
+body.dark-theme .status-completed {
+  background: #1E3A8A;
+  color: #BFDBFE;
+}
+body.dark-theme .status-cancelled {
+  background: #7F1D1D;
+  color: #FECACA;
+}
+body.dark-theme .status-expired {
+  background: #334155;
+  color: #CBD5E1;
+}
+
+/* ===== Utilities ===== */
+.text-danger {
+  color: var(--danger, #EF4444);
+}
+.text-center {
+  text-align: center;
+}
+.py-12 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+.mt-4 {
+  margin-top: 1rem;
+}
+.btn {
+  /* your button styles – adjust as needed */
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--primary, #0A3D62);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn:hover {
+  background: var(--primary-dark, #062A47);
+}

@@ -1,0 +1,31 @@
+/*=========================================
+Desktop First
+=========================================*/
+
+.desktop-home{
+    display:block;
+}
+
+.mobile-home{
+    display:none;
+}
+
+/*=========================================
+Tablet
+=========================================*/
+
+@media(max-width:991px){
+
+.desktop-home{
+
+display:none;
+
+}
+
+.mobile-home{
+
+display:block;
+
+}
+
+}

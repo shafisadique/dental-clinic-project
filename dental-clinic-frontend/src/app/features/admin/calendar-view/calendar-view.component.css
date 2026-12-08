@@ -1,0 +1,666 @@
+:host{
+    display:block;
+    width:100%;
+}
+
+/*==================================================
+PAGE
+==================================================*/
+
+.calendar-page{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/*==================================================
+CARD
+==================================================*/
+
+.calendar-card{
+    overflow:hidden;
+}
+
+/*==================================================
+HEADER
+==================================================*/
+
+.calendar-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 24px;
+
+    border-bottom:1px solid #EDF2F7;
+
+}
+
+.header-left{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+}
+
+.month-title{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.month-title h2{
+
+    margin:0;
+    font-size:18px;
+    font-weight:800;
+    color:#0F172A;
+
+}
+
+.month-title span{
+
+    font-size:13px;
+    color:#64748B;
+
+}
+
+.nav-btn{
+
+    width:40px;
+    height:40px;
+
+    border-radius:10px;
+
+    background:#F8FAFC;
+
+}
+
+.nav-btn:hover{
+
+    background:#E8F4F4;
+
+}
+
+.today-btn{
+
+    height:40px;
+
+    border-radius:10px;
+
+    padding:0 18px;
+
+    font-weight:600;
+
+}
+
+/*==================================================
+WEEK HEADER
+==================================================*/
+
+.week-header{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    background:#F8FAFC;
+
+    border-bottom:1px solid #EDF2F7;
+
+}
+
+.week-day{
+
+    padding:12px;
+
+    text-align:center;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#64748B;
+
+}
+
+/*==================================================
+CALENDAR GRID
+==================================================*/
+
+.calendar-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+}
+
+.day-cell{
+
+    position:relative;
+
+    min-height:70px;
+
+    padding:10px;
+
+    border-right:1px solid #F1F5F9;
+
+    border-bottom:1px solid #F1F5F9;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    background:#fff;
+
+}
+
+.day-cell:hover{
+
+    background:#F8FCFC;
+
+}
+
+.day-cell.today{
+
+    background:#EEF9F9;
+
+    box-shadow:inset 0 0 0 2px #44A1A3;
+
+}
+
+.day-cell.other-month{
+
+    background:#FAFBFC;
+
+    color:#CBD5E1;
+
+}
+
+.day-cell.has-bookings{
+
+    background:#F5FCFC;
+
+}
+
+.day-cell.has-bookings:hover{
+
+    background:#ECFAFA;
+
+}
+
+.day-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.day-number{
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.booking-count{
+
+    min-width:22px;
+
+    height:22px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#44A1A3;
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+.booking-indicator{
+
+    position:absolute;
+
+    left:10px;
+
+    bottom:10px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+}
+
+.booking-indicator small{
+
+    font-size:11px;
+
+    color:#44A1A3;
+
+    font-weight:600;
+
+}
+
+.booking-dot{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#44A1A3;
+
+}
+
+/*==================================================
+FOOTER
+==================================================*/
+
+.calendar-footer{
+
+    padding:14px 20px;
+
+    border-top:1px solid #EDF2F7;
+
+}
+
+.legend{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:24px;
+
+    flex-wrap:wrap;
+
+}
+
+.legend-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:13px;
+
+    color:#64748B;
+
+}
+
+.dot{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+}
+
+.today-dot{
+
+    background:#44A1A3;
+
+}
+
+.booking-dot{
+
+    background:#44A1A3;
+
+}
+
+.other-dot{
+
+    background:#CBD5E1;
+
+}
+
+/*==================================================
+BOOKING CARD
+==================================================*/
+
+.booking-card{
+
+    overflow:hidden;
+
+}
+
+.booking-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 24px;
+
+    border-bottom:1px solid #EDF2F7;
+
+}
+
+.booking-header h3{
+
+    margin:0;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#0F172A;
+
+}
+
+.booking-header span{
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
+
+.booking-list{
+
+    padding:12px;
+
+}
+
+.booking-row{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:14px 16px;
+
+    border-radius:12px;
+
+    transition:.25s;
+
+}
+
+.booking-row:hover{
+
+    background:#F8FAFC;
+
+}
+
+.booking-time{
+
+    width:80px;
+
+    font-weight:700;
+
+    color:#0F172A;
+
+}
+
+.booking-details{
+
+    flex:1;
+
+}
+
+.patient{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#0F172A;
+
+}
+
+.service{
+
+    font-size:13px;
+
+    color:#64748B;
+
+    margin-top:3px;
+
+}
+
+.status-badge{
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:capitalize;
+
+}
+
+.status-badge.confirmed{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.status-badge.pending{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+}
+
+.status-badge.completed{
+
+    background:#DBEAFE;
+
+    color:#1D4ED8;
+
+}
+
+.status-badge.cancelled{
+
+    background:#FEE2E2;
+
+    color:#B91C1C;
+
+}
+
+/*==================================================
+DARK MODE
+==================================================*/
+
+body.dark-theme .calendar-header,
+body.dark-theme .booking-header{
+
+    border-color:#334155;
+
+}
+
+body.dark-theme .month-title h2,
+body.dark-theme .booking-header h3,
+body.dark-theme .patient,
+body.dark-theme .booking-time{
+
+    color:#F8FAFC;
+
+}
+
+body.dark-theme .calendar-card,
+body.dark-theme .booking-card{
+
+    background:#1E293B;
+
+}
+
+body.dark-theme .day-cell{
+
+    background:#1E293B;
+
+    border-color:#334155;
+
+}
+
+body.dark-theme .day-cell:hover{
+
+    background:#243244;
+
+}
+
+body.dark-theme .day-cell.today{
+
+    background:#183436;
+
+}
+
+body.dark-theme .day-cell.other-month{
+
+    background:#172231;
+
+    color:#64748B;
+
+}
+
+body.dark-theme .week-header{
+
+    background:#0F172A;
+
+}
+
+body.dark-theme .week-day,
+body.dark-theme .service,
+body.dark-theme .legend-item,
+body.dark-theme .booking-header span{
+
+    color:#94A3B8;
+
+}
+
+body.dark-theme .booking-row:hover{
+
+    background:#243244;
+
+}
+
+/*==================================================
+RESPONSIVE
+==================================================*/
+
+@media(max-width:900px){
+
+.calendar-header{
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.header-right{
+
+    width:100%;
+
+}
+
+.today-btn{
+
+    width:100%;
+
+}
+
+.day-cell{
+
+    min-height:70px;
+
+}
+
+.booking-indicator small{
+
+    display:none;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.calendar-grid{
+
+    font-size:12px;
+
+}
+
+.day-cell{
+
+    min-height:58px;
+
+    padding:6px;
+
+}
+
+.day-number{
+
+    font-size:13px;
+
+}
+
+.booking-count{
+
+    width:18px;
+    height:18px;
+    font-size:10px;
+
+}
+
+.booking-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:8px;
+
+}
+
+.booking-row{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.booking-time{
+
+    width:auto;
+
+}
+
+}

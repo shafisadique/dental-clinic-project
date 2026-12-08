@@ -1,0 +1,646 @@
+/* ==========================================================
+   PREMIUM MOBILE ABOUT BANNER
+========================================================== */
+
+.about-mobile-premium {
+  display: none;
+  margin-top: 60px;
+}
+
+/* ==========================================================
+   TABLET & MOBILE
+========================================================== */
+
+@media (max-width: 992px) {
+
+  .about-mobile-premium {
+    display: block;
+    padding: 16px 16px 50px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+
+  /* ==========================================
+     HEADER SECTION
+  ========================================== */
+
+  .premium-header {
+    text-align: center;
+    padding: 10px 20px 30px;
+    position: relative;
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px 6px 14px;
+      border-radius: 50px;
+      background: rgba(42, 157, 143, 0.08);
+      color: var(--secondary, #2A9D8F);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+
+      i {
+        font-size: 0.55rem;
+      }
+    }
+
+    .header-title {
+      margin: 14px 0 0;
+      font-family: var(--font-heading, 'Playfair Display', serif);
+      font-size: 2.4rem;
+      line-height: 1.04;
+      color: var(--primary, #0A3D62);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+
+      span {
+        display: block;
+        color: var(--secondary, #2A9D8F);
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 2px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 50px;
+          height: 3px;
+          background: rgba(42, 157, 143, 0.15);
+          border-radius: 20px;
+        }
+      }
+    }
+
+    .header-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--secondary, #2A9D8F), rgba(42, 157, 143, 0.2));
+      border-radius: 20px;
+      margin: 16px auto 0;
+    }
+  }
+
+  /* ==========================================
+     BANNER CARD
+  ========================================== */
+
+  .premium-card {
+    position: relative;
+    background: #ffffff;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(10, 61, 98, 0.08);
+    border: 1px solid rgba(10, 61, 98, 0.04);
+  }
+
+  /* Decorative Circles */
+  .deco-circle-1 {
+    position: absolute;
+    top: -100px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(42, 157, 143, 0.06), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .deco-circle-2 {
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(10, 61, 98, 0.04), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ==========================================
+     IMAGE SECTION
+  ========================================== */
+
+  .image-section {
+    position: relative;
+    z-index: 2;
+    padding: 0 24px;
+    margin-top: -10px;
+  }
+
+  .image-container {
+    position: relative;
+    height: 320px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(42, 157, 143, 0.04), rgba(42, 157, 143, 0.01));
+
+    .image-glow {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(42, 157, 143, 0.06), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .doctor-image {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 1;
+    }
+
+    .deco-dots {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background-image: radial-gradient(rgba(42, 157, 143, 0.12) 2px, transparent 2px);
+      background-size: 10px 10px;
+      z-index: 5;
+      pointer-events: none;
+    }
+  }
+
+  /* ==========================================
+     FLOATING BADGES
+  ========================================== */
+
+  .floating-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    border-radius: 50px;
+    box-shadow: 0 8px 30px rgba(10, 61, 98, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    z-index: 5;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--primary, #0A3D62);
+
+    i {
+      font-size: 0.7rem;
+      color: var(--secondary, #2A9D8F);
+    }
+
+    span {
+      white-space: nowrap;
+    }
+  }
+
+  .badge-top {
+    top: 16px;
+    right: 16px;
+    animation: floatBadge1 4s ease-in-out infinite;
+  }
+
+  .badge-bottom {
+    bottom: 16px;
+    left: 16px;
+    animation: floatBadge2 4s ease-in-out infinite 0.5s;
+  }
+
+  @keyframes floatBadge1 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes floatBadge2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ==========================================
+     CONTENT SECTION
+  ========================================== */
+
+  .content-section {
+    position: relative;
+    z-index: 2;
+    padding: 20px 24px 24px;
+  }
+
+  .about-description {
+    margin: 0;
+    color: var(--text-secondary, #4A5A6A);
+    line-height: 1.8;
+    font-size: 0.92rem;
+    font-weight: 400;
+  }
+
+  /* ==========================================
+     FOUNDER CARD
+  ========================================== */
+
+  .founder-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(42, 157, 143, 0.04), rgba(42, 157, 143, 0.01));
+    border-radius: 16px;
+    border: 1px solid rgba(42, 157, 143, 0.06);
+
+    .founder-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+
+      .avatar-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(42, 157, 143, 0.08);
+        color: var(--secondary, #2A9D8F);
+        font-size: 1.2rem;
+      }
+
+      .signature-img {
+        width: 70px;
+        height: auto;
+        display: block;
+      }
+    }
+
+    .founder-info {
+      display: flex;
+      flex-direction: column;
+
+      h4 {
+        margin: 0;
+        color: var(--primary, #0A3D62);
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+
+      span {
+        color: var(--text-light, #8A9AAA);
+        font-size: 0.75rem;
+        font-weight: 400;
+        margin-top: 2px;
+      }
+
+      .founder-experience {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        font-size: 0.7rem;
+        color: var(--secondary, #2A9D8F);
+        font-weight: 500;
+
+        i {
+          font-size: 0.65rem;
+        }
+      }
+    }
+  }
+
+  /* ==========================================
+     STATS GRID
+  ========================================== */
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 20px;
+    padding: 16px 0;
+    background: linear-gradient(135deg, rgba(42, 157, 143, 0.02), rgba(10, 61, 98, 0.01));
+    border-radius: 16px;
+    border: 1px solid rgba(42, 157, 143, 0.04);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 4px;
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(42, 157, 143, 0.06);
+      color: var(--secondary, #2A9D8F);
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .stat-info {
+      strong {
+        display: block;
+        color: var(--primary, #0A3D62);
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        line-height: 1.2;
+      }
+
+      span {
+        display: block;
+        color: var(--text-light, #8A9AAA);
+        font-size: 0.6rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+      }
+    }
+  }
+
+  .stat-item:nth-child(2) .stat-icon {
+    background: rgba(42, 157, 143, 0.04);
+  }
+
+  .stat-item:nth-child(3) .stat-icon {
+    background: rgba(42, 157, 143, 0.08);
+  }
+
+  .stat-item:nth-child(4) .stat-icon {
+    background: rgba(42, 157, 143, 0.06);
+  }
+
+  /* ==========================================
+     BRAND WATERMARK
+  ========================================== */
+
+  .brand-watermark {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(10, 61, 98, 0.04);
+
+    .brand-sub {
+      display: block;
+      font-size: 0.55rem;
+      color: var(--text-light, #8A9AAA);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 500;
+    }
+
+    .brand-main {
+      display: block;
+      font-family: var(--font-heading, 'Playfair Display', serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary, #0A3D62);
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .brand-line {
+      width: 40px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--secondary, #2A9D8F), transparent);
+      border-radius: 20px;
+      margin: 10px auto 0;
+    }
+  }
+}
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 480px) {
+
+  .about-mobile-premium {
+    padding: 10px 12px 40px;
+  }
+
+  .premium-header {
+    padding: 6px 14px 22px;
+
+    .header-title {
+      font-size: 1.9rem;
+      margin-top: 10px;
+    }
+
+    .header-badge {
+      font-size: 0.55rem;
+      padding: 4px 12px 4px 10px;
+    }
+
+    .header-line {
+      width: 45px;
+      height: 2.5px;
+      margin-top: 12px;
+    }
+  }
+
+  .premium-card {
+    border-radius: 24px;
+  }
+
+  .image-section {
+    padding: 0 18px;
+  }
+
+  .image-container {
+    height: 250px;
+    border-radius: 18px;
+  }
+
+  .floating-badge {
+    padding: 6px 10px;
+    font-size: 0.55rem;
+
+    i {
+      font-size: 0.6rem;
+    }
+  }
+
+  .badge-top {
+    top: 12px;
+    right: 12px;
+  }
+
+  .badge-bottom {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .content-section {
+    padding: 16px 18px 18px;
+  }
+
+  .about-description {
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  .founder-card {
+    padding: 14px 16px;
+    gap: 12px;
+    border-radius: 14px;
+
+    .founder-avatar {
+      .avatar-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .signature-img {
+        width: 55px;
+      }
+    }
+
+    .founder-info {
+      h4 {
+        font-size: 0.85rem;
+      }
+
+      span {
+        font-size: 0.7rem;
+      }
+
+      .founder-experience {
+        font-size: 0.62rem;
+      }
+    }
+  }
+
+  .stats-grid {
+    padding: 12px 0;
+    border-radius: 14px;
+    margin-top: 16px;
+  }
+
+  .stat-item {
+    .stat-icon {
+      width: 30px;
+      height: 30px;
+      font-size: 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .stat-info {
+      strong {
+        font-size: 0.85rem;
+      }
+
+      span {
+        font-size: 0.5rem;
+        letter-spacing: 0.3px;
+      }
+    }
+  }
+
+  .brand-watermark {
+    margin-top: 16px;
+    padding-top: 14px;
+
+    .brand-sub {
+      font-size: 0.5rem;
+      letter-spacing: 2px;
+    }
+
+    .brand-main {
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .brand-line {
+      width: 30px;
+      height: 2px;
+      margin-top: 8px;
+    }
+  }
+
+  .deco-dots {
+    display: none;
+  }
+}
+
+/* ==========================================================
+   EXTRA SMALL MOBILE
+========================================================== */
+
+@media (max-width: 380px) {
+
+  .premium-header .header-title {
+    font-size: 1.6rem;
+  }
+
+  .image-container {
+    height: 200px;
+    border-radius: 14px;
+  }
+
+  .content-section {
+    padding: 14px 14px 16px;
+  }
+
+  .about-description {
+    font-size: 0.8rem;
+  }
+
+  .founder-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 0;
+    padding: 12px 8px;
+
+    .stat-item {
+      &:nth-child(1),
+      &:nth-child(2) {
+        border-bottom: 1px solid rgba(10, 61, 98, 0.04);
+        padding-bottom: 12px;
+      }
+
+      .stat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 0.6rem;
+      }
+
+      .stat-info strong {
+        font-size: 0.8rem;
+      }
+    }
+  }
+
+  .floating-badge {
+    display: none;
+  }
+
+  .brand-watermark .brand-main {
+    font-size: 0.9rem;
+  }
+}

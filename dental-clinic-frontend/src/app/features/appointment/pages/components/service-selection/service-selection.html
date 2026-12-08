@@ -1,0 +1,52 @@
+<div class="service-selection">
+
+  <!-- Header -->
+  <div class="selection-header">
+    <span class="step-indicator">STEP 1 OF 5</span>
+    <h2>Choose a Service</h2>
+    <p class="subtitle">Select the service you would like to book an appointment for.</p>
+  </div>
+
+  <!-- Services Grid -->
+  <div class="services-grid">
+    <div
+      *ngFor="let service of services; trackBy: trackByService"
+      class="service-card"
+      [class.selected]="selectedService?._id === service._id"
+      (click)="selectService(service)"
+    >
+      <div class="icon-wrapper" [class]="service.iconClass || ''">
+        <span class="service-icon">{{ service.icon }}</span>
+        <div class="icon-ring"></div>
+      </div>
+
+      <div class="service-info">
+        <h4>{{ service.name }}</h4>
+        <p>{{ service.description }}</p>
+      </div>
+
+      <div class="duration-badge">
+        <!-- <i class="fa-regular fa-clock"></i>
+        {{ service.duration }} Minutes -->
+      </div>
+
+      <div class="checkmark" *ngIf="selectedService?._id === service._id">
+        <i class="fa-solid fa-check"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action -->
+  <div class="actions">
+    <button
+      class="btn-continue"
+      [class.disabled]="!selectedService"
+      [disabled]="!selectedService"
+      (click)="onNext.emit()"
+    >
+      <span>Continue</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+
+</div>

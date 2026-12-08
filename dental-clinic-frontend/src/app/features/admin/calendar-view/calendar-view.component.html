@@ -1,0 +1,86 @@
+<div class="calendar-page">
+
+  <app-card variant="elevated" class="calendar-card">
+
+    <!-- Header -->
+    <div class="calendar-header">
+      <div class="header-left">
+        <button mat-icon-button class="nav-btn" (click)="previousMonth()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <div class="month-title">
+          <h2>{{ currentMonthName }}</h2>
+          <span>{{ currentYear }}</span>
+        </div>
+
+        <button mat-icon-button class="nav-btn" (click)="nextMonth()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button mat-raised-button color="primary" class="today-btn" (click)="goToToday()">
+          <mat-icon>today</mat-icon> Today
+        </button>
+      </div>
+    </div>
+
+    <!-- Week Days -->
+    <div class="week-header">
+      <div class="week-day" *ngFor="let day of weekDays">{{ day }}</div>
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="calendar-grid">
+      <div
+        *ngFor="let day of calendarDays"
+        class="day-cell"
+        [class.other-month]="!day.isCurrentMonth"
+        [class.today]="day.isToday"
+        [class.has-bookings]="day.hasBookings"
+        (click)="onDayClick(day)">
+
+        <div class="day-top">
+          <span class="day-number">{{ day.day }}</span>
+          <span class="booking-count" *ngIf="day.hasBookings">{{ day.bookings.length }}</span>
+        </div>
+
+        <div class="booking-indicator" *ngIf="day.hasBookings">
+          <span class="booking-dot"></span>
+          <small>{{ day.bookings.length }} Booking{{ day.bookings.length > 1 ? 's' : '' }}</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="calendar-footer">
+      <div class="legend">
+        <span class="legend-item"><span class="dot today-dot"></span> Today</span>
+        <span class="legend-item"><span class="dot booking-dot"></span> Bookings</span>
+        <span class="legend-item"><span class="dot other-dot"></span> Other Month</span>
+      </div>
+    </div>
+  </app-card>
+
+  <!-- Selected Day Bookings -->
+  <app-card variant="elevated" class="booking-card" *ngIf="selectedDayBookings.length > 0">
+    <div class="booking-header">
+      <h3>Bookings</h3>
+      <span>{{ selectedDayDate | date:'fullDate' }}</span>
+    </div>
+
+    <div class="booking-list">
+      <div class="booking-row" *ngFor="let booking of selectedDayBookings">
+        <div class="booking-details">
+          <div class="patient">{{ booking.patient?.name }}</div>
+          <div class="service">{{ booking.service?.name }}</div>
+        </div>
+        <div class="status-badge" [ngClass]="booking.status">
+          {{ booking.status | titlecase }}
+        </div>
+      </div>
+    </div>
+  </app-card>
+
+</div>

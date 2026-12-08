@@ -1,0 +1,38 @@
+<div class="dashboard-page">
+
+  <app-dashboard-header></app-dashboard-header>
+
+  <!-- Stats Cards -->
+  <section class="stats-grid">
+    <app-stats-card
+      *ngFor="let card of statsCards"
+      [title]="card.title"
+      [value]="card.value"
+      [icon]="card.icon"
+      [color]="card.color"
+      [change]="card.change"
+      [changeType]="card.changeType ?? 'up'">
+    </app-stats-card>
+  </section>
+
+  <!-- Second Row -->
+  <section class="dashboard-row">
+    <div class="overview">
+      <app-appointments-overview></app-appointments-overview>
+    </div>
+    <div class="status">
+      <app-status-distribution></app-status-distribution>
+    </div>
+    <div class="upcoming">
+      <app-upcoming-appointments></app-upcoming-appointments>
+    </div>
+  </section>
+
+  <!-- Third Row -->
+  <section class="dashboard-row">
+    <app-top-services></app-top-services>
+    <app-revenue-overview></app-revenue-overview>
+    <app-recent-patients></app-recent-patients>
+  </section>
+
+</div>

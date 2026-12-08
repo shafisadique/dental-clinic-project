@@ -1,0 +1,113 @@
+<div class="date-selection">
+
+  <div class="selection-header">
+    <span class="step-indicator">STEP 2 OF 5</span>
+    <h2>Select Date</h2>
+    <p class="subtitle">
+      Choose your preferred date for the appointment.
+    </p>
+  </div>
+
+  <div class="calendar-wrapper">
+
+    <!-- Navigation -->
+    <div class="calendar-nav">
+
+      <button class="nav-btn" (click)="previousMonth()">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <span class="month-year">
+        {{ getMonthName() }} {{ currentYear }}
+      </span>
+
+      <button class="nav-btn" (click)="nextMonth()">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+    </div>
+
+    <!-- Weekdays -->
+    <div class="weekdays">
+      <span>Sun</span>
+      <span>Mon</span>
+      <span>Tue</span>
+      <span>Wed</span>
+      <span>Thu</span>
+      <span>Fri</span>
+      <span>Sat</span>
+    </div>
+
+    <!-- Calendar -->
+    <div class="days-grid">
+
+      @for (empty of [].constructor(firstDayOfMonth); track $index) {
+        <div class="day empty"></div>
+      }
+
+      @for (day of daysInMonth; track day) {
+
+        <div
+          class="day"
+          [class.today]="isToday(day)"
+          [class.selected]="isSelected(day)"
+          [class.available]="getAvailability(day) === 'available'"
+          [class.unavailable]="getAvailability(day) === 'unavailable'"
+          [class.clickable]="getAvailability(day) === 'available'"
+          (click)="selectDate(day)"
+        >
+
+          {{ day }}
+
+          @if (getAvailability(day) === 'available') {
+            <span class="dot available-dot"></span>
+          }
+
+          @if (getAvailability(day) === 'unavailable') {
+            <span class="dot unavailable-dot"></span>
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+
+    <span>
+      <span class="dot available-dot"></span>
+      Available
+    </span>
+
+    <span>
+      <span class="dot unavailable-dot"></span>
+      Unavailable
+    </span>
+
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+
+    <button class="btn-back" (click)="onBack.emit()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back
+    </button>
+
+    <button
+      class="btn-continue"
+      [disabled]="!selectedDate"
+      [class.disabled]="!selectedDate"
+      (click)="onNext.emit()"
+    >
+      Continue
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+  </div>
+
+</div>

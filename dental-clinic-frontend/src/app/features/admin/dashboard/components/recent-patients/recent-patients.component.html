@@ -1,0 +1,53 @@
+<div class="patients-card">
+
+    <div class="card-header">
+
+        <h3>Recent Patients</h3>
+
+        <button class="view-btn">
+
+            View All
+
+        </button>
+
+    </div>
+
+    <div class="patient-list">
+
+        <div
+            class="patient-item"
+            *ngFor="let patient of patients">
+
+            <div class="avatar">
+
+                {{patient.avatar}}
+
+            </div>
+
+            <div class="info">
+
+                <div class="name">
+
+                    {{patient.name}}
+
+                </div>
+
+                <div class="email">
+
+                    {{patient.email}}
+
+                </div>
+
+            </div>
+
+            <div class="phone">
+
+                ☎ {{patient.phone}}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

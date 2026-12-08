@@ -1,0 +1,25 @@
+<div class="chart-card">
+  <div class="card-header">
+    <h2>Appointments Overview</h2>
+    <select class="period-select" [(ngModel)]="selectedPeriod">
+      <option *ngFor="let period of periods" [value]="period">{{ period }}</option>
+    </select>
+  </div>
+
+  <div class="chart-wrapper">
+    <apx-chart
+      #chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [stroke]="chartOptions.stroke"
+      [colors]="chartOptions.colors"
+      [markers]="chartOptions.markers"
+      [grid]="chartOptions.grid"
+      [legend]="chartOptions.legend"
+      [tooltip]="chartOptions.tooltip"
+      [xaxis]="chartOptions.xaxis"
+      [yaxis]="chartOptions.yaxis"
+      [dataLabels]="chartOptions.dataLabels">
+    </apx-chart>
+  </div>
+</div>

@@ -1,0 +1,544 @@
+/* ═══════════════════════════════════════════════
+   PREMIUM BOOKING DETAIL – FIXED SCROLL & SELECT
+   ═══════════════════════════════════════════════ */
+
+.booking-detail-container {
+  padding: 20px 24px;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;               /* full viewport height */
+  background: #f4f6fa;
+  overflow: hidden;            /* prevent container scroll, let inner scroll */
+}
+
+/* ── Premium Header ── */
+.premium-header {
+  flex-shrink: 0;              /* never shrink */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafc 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  margin-bottom: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  color: #64748b !important;
+  transition: all 0.3s ease;
+}
+.back-btn:hover {
+  color: #2A9D8F !important;
+  transform: translateX(-4px);
+}
+
+.header-info h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+.header-info h1 span {
+  color: #2A9D8F;
+}
+.booking-id {
+  font-size: 14px;
+  color: #94a3b8;
+  font-weight: 500;
+  background: #f1f5f9;
+  padding: 2px 14px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+/* Status Badge */
+.status-badge.premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  background: #f1f5f9;
+  color: #475569;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.status-badge.premium .status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #94a3b8;
+  display: inline-block;
+}
+.status-badge.premium.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+.status-badge.premium.status-pending .status-dot {
+  background: #fbbf24;
+}
+.status-badge.premium.status-confirmed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.status-badge.premium.status-confirmed .status-dot {
+  background: #3b82f6;
+}
+.status-badge.premium.status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+.status-badge.premium.status-completed .status-dot {
+  background: #34d399;
+}
+.status-badge.premium.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.status-badge.premium.status-cancelled .status-dot {
+  background: #ef4444;
+}
+.status-badge.premium.status-no-show {
+  background: #fef3c7;
+  color: #92400e;
+}
+.status-badge.premium.status-no-show .status-dot {
+  background: #f59e0b;
+}
+
+/* ── Scrollable Content ── */
+.scrollable-content {
+  flex: 1 1 auto;             /* take remaining height */
+  overflow-y: auto;           /* enable vertical scrolling */
+  padding-right: 6px;
+  padding-bottom: 20px;       /* extra space at bottom */
+}
+
+/* ── Grid ── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/* ── Premium Cards ── */
+.premium-card {
+  border: none !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05) !important;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  overflow: visible !important;   /* important for dropdown to show */
+}
+.premium-card:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-2px);
+}
+.premium-card mat-card-content {
+  padding: 0 !important;
+}
+
+/* ── Card Sections ── */
+.card-section {
+  padding: 20px 28px;
+  border-bottom: 1px solid #f0f2f5;
+}
+.card-section:last-child {
+  border-bottom: none;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.section-header mat-icon {
+  color: #2A9D8F;
+  font-size: 22px;
+}
+.section-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+/* ── Detail Rows ── */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f8fafc;
+}
+.detail-row:last-child {
+  border-bottom: none;
+}
+.detail-row .label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #64748b;
+  font-size: 14px;
+}
+.detail-row .label mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #94a3b8;
+}
+.detail-row .value {
+  font-weight: 500;
+  color: #0f172a;
+  font-size: 14px;
+  text-align: right;
+}
+.action-card{
+  margin-bottom: 20p;
+}
+/* ── Action Card ── */
+.action-card .card-section:first-child {
+  padding-bottom: 12px;
+}
+
+.select-wrapper {
+  margin-bottom: 16px;
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Premium Ng-Select – FIXED opacity and appearance ── */
+.premium-select {
+  width: 100%;
+}
+::ng-deep .premium-select .ng-select-container {
+  background: #ffffff !important;       /* solid background */
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  min-height: 48px !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+::ng-deep .premium-select .ng-select-container:hover {
+  border-color: #2A9D8F !important;
+}
+::ng-deep .premium-select.ng-select-focused .ng-select-container {
+  border-color: #2A9D8F !important;
+  box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.12) !important;
+}
+::ng-deep .premium-select .ng-value-label {
+  font-weight: 600 !important;
+  color: #0f172a !important;
+}
+::ng-deep .premium-select .ng-placeholder {
+  color: #94a3b8 !important;
+}
+/* Dropdown panel – solid, no transparency */
+::ng-deep .premium-select .ng-dropdown-panel {
+  background: #ffffff !important;       /* solid white */
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  margin-top: 4px !important;
+  overflow: hidden !important;
+  z-index: 1000 !important;            /* ensure above cards */
+}
+::ng-deep .premium-select .ng-dropdown-panel .ng-option {
+  padding: 10px 16px !important;
+  color: #0f172a !important;
+  font-size: 14px !important;
+  background: #ffffff !important;      /* solid */
+  transition: background 0.15s !important;
+}
+::ng-deep .premium-select .ng-dropdown-panel .ng-option:hover {
+  background: #f1f5f9 !important;
+}
+::ng-deep .premium-select .ng-dropdown-panel .ng-option.ng-option-selected {
+  background: #e6f5f3 !important;
+  color: #2A9D8F !important;
+}
+/* arrow */
+::ng-deep .premium-select .ng-arrow-wrapper .ng-arrow {
+  border-color: #94a3b8 transparent transparent !important;
+}
+
+/* ── Action Buttons ── */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.action-btn {
+  flex: 1 0 auto;
+  min-width: 100px;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 0 18px !important;
+  height: 44px !important;
+  transition: all 0.25s ease !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+.action-btn mat-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin-right: 8px !important;
+}
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10) !important;
+}
+
+.confirm-btn {
+  background: #2A9D8F !important;
+  color: #fff !important;
+}
+.confirm-btn:hover {
+  background: #1e7a6f !important;
+}
+
+.complete-btn {
+  background: #10b981 !important;
+  color: #fff !important;
+}
+.complete-btn:hover {
+  background: #059669 !important;
+}
+
+.no-show-btn {
+  background: #f59e0b !important;
+  color: #fff !important;
+}
+.no-show-btn:hover {
+  background: #d97706 !important;
+}
+
+.cancel-btn {
+  background: #ef4444 !important;
+  color: #fff !important;
+}
+.cancel-btn:hover {
+  background: #dc2626 !important;
+}
+
+.reschedule-btn {
+  background: #8b5cf6 !important;
+  color: #fff !important;
+}
+.reschedule-btn:hover {
+  background: #7c3aed !important;
+}
+
+.delete-btn {
+  background: #ef4444 !important;
+  color: #fff !important;
+}
+.delete-btn:hover {
+  background: #dc2626 !important;
+}
+
+/* ── Notes ── */
+.notes-field {
+  margin-bottom: 14px !important;
+  width: 100%;
+}
+.notes-field textarea {
+  min-height: 80px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+.save-notes-btn {
+  width: 100%;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  height: 44px !important;
+  background: #2A9D8F !important;
+  color: #fff !important;
+}
+.save-notes-btn:hover {
+  background: #1e7a6f !important;
+}
+.save-notes-btn mat-icon {
+  margin-right: 8px;
+}
+
+/* ── Reschedule Section ── */
+.reschedule-section {
+  margin-top: 20px;
+}
+.reschedule-card {
+  border-radius: 20px !important;
+  padding: 8px 0;
+}
+.reschedule-form {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.reschedule-form mat-form-field {
+  flex: 1;
+  min-width: 180px;
+}
+.reschedule-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+.reschedule-actions .action-btn {
+  min-width: 130px;
+}
+
+/* ── Dark Theme ── */
+body.dark-theme .booking-detail-container {
+  background: #0f172a;
+}
+body.dark-theme .premium-header {
+  background: #1e293b;
+  border-color: #334155;
+}
+body.dark-theme .header-info h1 {
+  color: #f1f5f9;
+}
+body.dark-theme .header-info h1 span {
+  color: #44A1A3;
+}
+body.dark-theme .booking-id {
+  background: #334155;
+  color: #94a3b8;
+}
+body.dark-theme .premium-card {
+  background: #1e293b !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+body.dark-theme .premium-card:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
+}
+body.dark-theme .card-section {
+  border-color: #334155;
+}
+body.dark-theme .section-header h3 {
+  color: #f1f5f9;
+}
+body.dark-theme .section-header mat-icon {
+  color: #44A1A3;
+}
+body.dark-theme .detail-row {
+  border-color: #1e293b;
+}
+body.dark-theme .detail-row .label {
+  color: #94a3b8;
+}
+body.dark-theme .detail-row .label mat-icon {
+  color: #64748b;
+}
+body.dark-theme .detail-row .value {
+  color: #f1f5f9;
+}
+body.dark-theme .field-label {
+  color: #94a3b8;
+}
+/* Ng-Select dark */
+body.dark-theme ::ng-deep .premium-select .ng-select-container {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+body.dark-theme ::ng-deep .premium-select .ng-value-label {
+  color: #f1f5f9 !important;
+}
+body.dark-theme ::ng-deep .premium-select .ng-placeholder {
+  color: #64748b !important;
+}
+body.dark-theme ::ng-deep .premium-select .ng-dropdown-panel {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+body.dark-theme ::ng-deep .premium-select .ng-dropdown-panel .ng-option {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+body.dark-theme ::ng-deep .premium-select .ng-dropdown-panel .ng-option:hover {
+  background: #334155 !important;
+}
+body.dark-theme ::ng-deep .premium-select .ng-dropdown-panel .ng-option.ng-option-selected {
+  background: #1a2a2a !important;
+  color: #44A1A3 !important;
+}
+body.dark-theme .notes-field textarea {
+  color: #f1f5f9 !important;
+}
+body.dark-theme .reschedule-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .detail-grid {
+    gap: 20px;
+  }
+}
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .booking-detail-container {
+    padding: 12px 16px;
+  }
+  .premium-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+  }
+  .header-right {
+    width: 100%;
+  }
+  .action-buttons {
+    flex-direction: column;
+  }
+  .action-btn {
+    width: 100%;
+  }
+  .reschedule-form {
+    flex-direction: column;
+  }
+  .reschedule-form mat-form-field {
+    width: 100%;
+  }
+  .reschedule-actions {
+    flex-direction: column;
+  }
+  .reschedule-actions .action-btn {
+    width: 100%;
+  }
+  .card-section {
+    padding: 16px 20px;
+  }
+}

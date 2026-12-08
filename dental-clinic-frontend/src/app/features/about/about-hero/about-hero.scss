@@ -1,0 +1,1260 @@
+/*==========================================================
+  ABOUT HERO
+==========================================================*/
+
+.about-hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:var(--white);
+
+    padding-top:40px;
+
+}
+
+/*==========================================================
+  BACKGROUND DECORATION
+==========================================================*/
+
+.about-hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:620px;
+    height:620px;
+
+    top:-260px;
+    left:-240px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(var(--secondary-rgb),.10),
+        transparent 72%
+    );
+
+    pointer-events:none;
+
+}
+
+.about-hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:520px;
+    height:520px;
+
+    right:-220px;
+    bottom:-220px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(var(--primary-rgb),.08),
+        transparent 72%
+    );
+
+    pointer-events:none;
+
+}
+
+/*==========================================================
+CONTAINER
+==========================================================*/
+
+.about-hero .container{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+/*==========================================================
+GRID
+==========================================================*/
+
+.about-hero-grid{
+
+    display:grid;
+
+    grid-template-columns:43% 57%;
+
+    align-items:center;
+
+    min-height:760px;
+
+    position:relative;
+
+}
+
+/*==========================================================
+LEFT CONTENT
+==========================================================*/
+
+.about-content{
+
+    position:relative;
+
+    z-index:10;
+
+    max-width:520px;
+
+    padding-right:30px;
+
+}
+
+/*==========================================================
+TITLE
+==========================================================*/
+
+.about-title{
+
+    margin:26px 0;
+
+    font-size:clamp(2.5rem, 4vw, 4.8rem);
+
+    font-weight:800;
+
+    line-height:1.04;
+
+    letter-spacing:-2px;
+
+    color:var(--primary);
+
+}
+
+.about-title span{
+
+    display:block;
+
+    color:var(--secondary);
+
+}
+
+/*==========================================================
+DESCRIPTION
+==========================================================*/
+
+.about-description{
+
+    margin:0;
+
+    max-width:470px;
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    color:var(--text-secondary);
+
+}
+
+/*==========================================================
+SIGNATURE
+==========================================================*/
+
+.about-signature{
+
+    margin-top:34px;
+
+    margin-bottom:18px;
+
+}
+
+.about-signature img{
+
+    width:170px;
+
+}
+
+/*==========================================================
+FOUNDER
+==========================================================*/
+
+.about-founder h4{
+
+    margin:0;
+
+    color:var(--primary);
+
+    font-size:1.45rem;
+
+    font-weight:700;
+
+}
+
+.about-founder span{
+
+    display:block;
+
+    margin-top:6px;
+
+    color:var(--text-secondary);
+
+    font-size:.95rem;
+
+}
+
+/*==========================================================
+IMAGE SIDE
+==========================================================*/
+
+.about-image{
+
+    position:relative;
+
+    margin-left:-150px;
+
+    height:660px;
+
+    overflow:hidden;
+
+}
+
+/*==========================================================
+IMAGE
+==========================================================*/
+
+.about-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:fill;
+
+    display:block;
+
+    transition:1.2s;
+
+}
+
+/*==========================================================
+LEFT WHITE FADE
+==========================================================*/
+
+.image-fade{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(255,255,255,1) 0%,
+        rgba(255,255,255,.96) 14%,
+        rgba(255,255,255,.88) 22%,
+        rgba(255,255,255,.72) 30%,
+        rgba(255,255,255,.38) 42%,
+        rgba(255,255,255,.08) 54%,
+        rgba(255,255,255,0) 64%
+    );
+
+}
+
+/*==========================================================
+CLINIC LOGO
+==========================================================*/
+
+.clinic-logo{
+
+    position:absolute;
+
+    top:90px;
+
+    right:80px;
+
+    z-index:5;
+
+}
+
+.clinic-logo img{
+
+    width:170px;
+
+    height:auto;
+
+}
+/*==========================================================
+  HERO IMAGE OVERLAY
+==========================================================*/
+
+.about-image::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:2;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.04) 0%,
+            rgba(255,255,255,0) 30%,
+            rgba(0,0,0,.04) 100%
+        );
+
+    pointer-events:none;
+
+}
+
+.about-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:3;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,1) 0%,
+            rgba(255,255,255,.97) 10%,
+            rgba(255,255,255,.90) 18%,
+            rgba(255,255,255,.78) 26%,
+            rgba(255,255,255,.55) 34%,
+            rgba(255,255,255,.25) 44%,
+            rgba(255,255,255,.08) 54%,
+            rgba(255,255,255,0) 64%
+        );
+
+    pointer-events:none;
+
+}
+
+/*==========================================================
+  IMAGE FADE
+==========================================================*/
+
+.image-fade{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:4;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,1) 0%,
+            rgba(255,255,255,.95) 16%,
+            rgba(255,255,255,.82) 27%,
+            rgba(255,255,255,.55) 38%,
+            rgba(255,255,255,.20) 52%,
+            rgba(255,255,255,0) 65%
+        );
+
+    pointer-events:none;
+
+}
+
+/*==========================================================
+  CLINIC LOGO
+==========================================================*/
+
+.clinic-logo{
+
+    position:absolute;
+
+    top:70px;
+
+    right:70px;
+
+    z-index:10;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.clinic-logo img{
+
+    width:180px;
+
+    height:auto;
+
+    display:block;
+
+    filter:
+        drop-shadow(0 12px 35px rgba(10,61,98,.10));
+
+    transition:var(--transition-smooth);
+
+}
+
+.about-hero:hover .clinic-logo img{
+
+    transform:translateY(-4px);
+
+}
+
+/*==========================================================
+  IMAGE ANIMATION
+==========================================================*/
+
+.about-image img{
+
+    animation:heroImageFloat 8s ease-in-out infinite;
+
+}
+
+.about-hero:hover .about-image img{
+
+    transform:scale(1.04);
+
+}
+
+/*==========================================================
+  CONTENT ANIMATION
+==========================================================*/
+
+.about-content{
+
+    animation:heroContent .9s ease;
+
+}
+
+.about-image{
+
+    animation:heroImage .9s ease;
+
+}
+
+/*==========================================================
+  TITLE ANIMATION
+==========================================================*/
+
+.about-title span{
+
+    position:relative;
+
+}
+
+.about-title span::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:110px;
+
+    height:4px;
+
+    border-radius:20px;
+
+    background:rgba(var(--secondary-rgb),.15);
+
+}
+
+/*==========================================================
+  SIGNATURE
+==========================================================*/
+
+.about-signature{
+
+    animation:fadeUp .9s .4s both;
+
+}
+
+.about-founder{
+
+    animation:fadeUp .9s .55s both;
+
+}
+
+/*==========================================================
+  KEYFRAMES
+==========================================================*/
+
+@keyframes heroContent{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-45px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes heroImage{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(45px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes heroImageFloat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.025);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(24px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==========================================================
+  SMOOTH TRANSITIONS
+==========================================================*/
+
+.about-image img,
+.clinic-logo img,
+.about-content,
+.about-founder,
+.about-signature{
+
+    transition:var(--transition-smooth);
+
+}
+/*==========================================================
+  HERO RESPONSIVE
+==========================================================*/
+
+@media (max-width:1400px){
+
+.about-grid{
+
+    grid-template-columns:46% 54%;
+
+}
+
+.about-content{
+
+    padding-right:40px;
+
+}
+
+.about-title{
+
+    font-size:clamp(2.5rem, 4vw, 4.8rem);
+
+}
+
+.about-image{
+
+    margin-right:-60px;
+
+}
+
+}
+
+/*==========================================================
+  LAPTOP
+==========================================================*/
+
+@media (max-width:1200px){
+
+.about-hero{
+
+    padding:100px 0 90px;
+
+}
+
+.about-grid{
+
+    grid-template-columns:1fr;
+
+    gap:60px;
+
+}
+
+.about-content{
+
+    max-width:760px;
+
+    margin:auto;
+
+    text-align:center;
+
+    padding-right:0;
+
+}
+
+.section-tag{
+
+    justify-content:center;
+
+}
+
+.about-description{
+
+    margin-inline:auto;
+
+}
+
+.about-signature img{
+
+    margin:auto;
+
+}
+
+.about-founder{
+
+    text-align:center;
+
+}
+
+.about-image{
+
+    margin:0 auto;
+
+    max-width:900px;
+
+}
+
+.about-image img{
+
+    height:620px;
+
+}
+
+.about-image::after,
+
+.image-fade{
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,.05),
+        rgba(255,255,255,0)
+    );
+
+}
+
+.clinic-logo{
+
+    top:35px;
+
+    right:35px;
+
+}
+
+.clinic-logo img{
+
+    width:150px;
+
+}
+
+}
+
+/*==========================================================
+  TABLET
+==========================================================*/
+
+@media (max-width:992px){
+
+.about-hero{
+
+    padding:90px 0 70px;
+
+}
+
+.about-title{
+
+    font-size:clamp(2.5rem, 4vw, 4.8rem);
+
+}
+
+.about-description{
+
+    font-size:1rem;
+
+}
+
+.about-image{
+
+    max-width:100%;
+
+}
+
+.about-image img{
+
+    height:520px;
+
+}
+
+.clinic-logo img{
+
+    width:130px;
+
+}
+
+}
+
+/*==========================================================
+  MOBILE
+==========================================================*/
+
+@media (max-width:768px){
+
+.about-hero{
+
+    padding:70px 0 40px;
+
+}
+
+.about-grid{
+
+    gap:36px;
+
+}
+
+.about-content{
+
+    text-align:left;
+
+}
+
+.section-tag{
+
+    justify-content:flex-start;
+
+}
+
+.about-title{
+
+    font-size:2.7rem;
+
+    line-height:1.08;
+
+}
+
+.about-description{
+
+    font-size:.96rem;
+
+    line-height:1.8;
+
+    margin:26px 0;
+
+}
+
+.about-signature img{
+
+    width:130px;
+
+    margin:0;
+
+}
+
+.about-founder{
+
+    text-align:left;
+
+}
+
+.about-image{
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+}
+
+.about-image img{
+
+    height:420px;
+
+}
+
+.about-image::before{
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,.05),
+        rgba(0,0,0,.10)
+    );
+
+}
+
+.about-image::after,
+
+.image-fade{
+
+    display:none;
+
+}
+
+.clinic-logo{
+
+    top:20px;
+
+    right:20px;
+
+}
+
+.clinic-logo img{
+
+    width:105px;
+
+}
+
+}
+
+/*==========================================================
+  SMALL MOBILE
+==========================================================*/
+
+@media (max-width:480px){
+
+.about-hero{
+
+    padding:55px 0 30px;
+
+}
+
+.about-title{
+
+    font-size:2.2rem;
+
+}
+
+.about-description{
+
+    font-size:.9rem;
+
+}
+
+.section-tag{
+
+    font-size:.75rem;
+
+}
+
+.about-image{
+
+    border-radius:20px;
+
+}
+
+.about-image img{
+
+    height:320px;
+
+}
+
+.clinic-logo{
+
+    top:14px;
+
+    right:14px;
+
+}
+
+.clinic-logo img{
+
+    width:85px;
+
+}
+
+.about-founder h4{
+
+    font-size:1.15rem;
+
+}
+
+.about-founder span{
+
+    font-size:.85rem;
+
+}
+
+}
+
+/*==========================================================
+  REDUCE MOTION
+==========================================================*/
+
+@media (prefers-reduced-motion:reduce){
+
+.about-content,
+.about-image,
+.about-image img{
+
+    animation:none;
+
+}
+
+.about-image img{
+
+    transform:none !important;
+
+}
+
+}
+/*==========================================================
+  ABOUT STATS
+==========================================================*/
+
+.about-stats{
+
+    position:relative;
+
+    margin-top:-85px;
+
+    z-index:30;
+
+}
+
+.stats-wrapper{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    background:var(--white);
+
+    border-radius:26px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(var(--primary-rgb),.06);
+
+    box-shadow:0 20px 60px rgba(var(--primary-rgb),.10);
+
+}
+
+.stat-item{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    padding:34px 24px;
+
+    transition:var(--transition-smooth);
+
+}
+
+.stat-item:not(:last-child)::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:1px;
+
+    height:70px;
+
+    background:#E8EDF3;
+
+}
+
+.stat-icon{
+
+    width:62px;
+
+    height:62px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#EAF9F8;
+
+    color:var(--secondary);
+
+    font-size:28px;
+
+    flex-shrink:0;
+
+    transition:.35s;
+
+}
+
+.stat-content h3{
+
+    margin:0;
+
+    font-size:3rem;
+
+    line-height:1;
+
+    font-weight:800;
+
+    color:var(--primary);
+
+}
+
+.stat-content p{
+
+    margin-top:8px;
+
+    color:var(--text-secondary);
+
+    font-size:1rem;
+
+}
+
+.stat-item:hover{
+
+    background:#FBFDFF;
+
+}
+
+.stat-item:hover .stat-icon{
+
+    background:var(--secondary);
+
+    color:#fff;
+
+    transform:translateY(-5px);
+
+}
+
+/*==========================================================
+  TABLET
+==========================================================*/
+
+@media(max-width:992px){
+
+.about-stats{
+
+    margin-top:40px;
+
+}
+
+.stats-wrapper{
+
+    grid-template-columns:repeat(2,1fr);
+
+}
+
+.stat-item{
+
+    padding:28px 20px;
+
+}
+
+.stat-item::after{
+
+    display:none;
+
+}
+
+.stat-item:nth-child(1),
+.stat-item:nth-child(2){
+
+    border-bottom:1px solid #EDF2F6;
+
+}
+
+.stat-item:nth-child(1){
+
+    border-right:1px solid #EDF2F6;
+
+}
+
+.stat-item:nth-child(3){
+
+    border-right:1px solid #EDF2F6;
+
+}
+
+.stat-content h3{
+
+    font-size:2.4rem;
+
+}
+
+}
+
+/*==========================================================
+  MOBILE
+==========================================================*/
+
+@media(max-width:768px){
+
+.about-stats{
+
+    margin-top:30px;
+
+}
+
+.stats-wrapper{
+
+    grid-template-columns:1fr;
+
+    border-radius:20px;
+
+}
+
+.stat-item{
+
+    justify-content:flex-start;
+
+    padding:24px;
+
+}
+
+.stat-item:not(:last-child){
+
+    border-bottom:1px solid #EEF2F6;
+
+}
+
+.stat-item::after{
+
+    display:none;
+
+}
+
+.stat-icon{
+
+    width:54px;
+
+    height:54px;
+
+    font-size:22px;
+
+}
+
+.stat-content h3{
+
+    font-size:2rem;
+
+}
+
+.stat-content p{
+
+    font-size:.92rem;
+
+}
+
+}
+
+/*==========================================================
+  SMALL MOBILE
+==========================================================*/
+
+@media(max-width:480px){
+
+.stat-item{
+
+    padding:20px 18px;
+
+    gap:16px;
+
+}
+
+.stat-icon{
+
+    width:48px;
+
+    height:48px;
+
+    font-size:20px;
+
+}
+
+.stat-content h3{
+
+    font-size:1.8rem;
+
+}
+
+.stat-content p{
+
+    font-size:.85rem;
+
+}
+
+}

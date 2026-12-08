@@ -1,0 +1,324 @@
+:host{
+    display:block;
+    width:100%;
+    height:100%;
+    padding: 20px;
+}
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.table-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100%;
+
+    background:#ffffff;
+
+    border:1px solid #E8EEF5;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+}
+
+/* ==========================================================
+   TABLE SCROLL
+========================================================== */
+
+.table-scroll{
+
+    flex:1;
+
+    overflow:auto;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#CBD5E1 transparent;
+
+}
+
+.table-scroll::-webkit-scrollbar{
+
+    width:8px;
+
+    height:8px;
+
+}
+
+.table-scroll::-webkit-scrollbar-thumb{
+
+    background:#CBD5E1;
+
+    border-radius:20px;
+
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover{
+
+    background:#94A3B8;
+
+}
+
+/* ==========================================================
+   TABLE
+========================================================== */
+
+table{
+
+    width:100%;
+
+    min-width:950px;
+
+    border-collapse:collapse;
+
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.mat-mdc-header-row{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:50;
+
+    height:48px;
+
+    background:#FAFBFC;
+
+}
+
+.mat-mdc-header-cell{
+
+    background:#FAFBFC;
+
+    color:#64748B;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.6px;
+
+    border-bottom:1px solid #EDF2F7;
+
+    white-space:nowrap;
+
+    padding:0 18px;
+
+}
+
+/* ==========================================================
+   ROW
+========================================================== */
+
+.mat-mdc-row{
+
+    height:54px;
+
+    transition:.18s;
+
+    cursor:pointer;
+
+}
+
+.mat-mdc-row:hover{
+
+    background:#F8FAFC;
+
+}
+
+/* ==========================================================
+   CELL
+========================================================== */
+
+.mat-mdc-cell{
+
+    font-size:13px;
+
+    font-weight:500;
+
+    color:#334155;
+
+    border-bottom:1px solid #F1F5F9;
+
+    white-space:nowrap;
+
+    padding:0 18px;
+
+    vertical-align:middle;
+
+}
+
+/* ==========================================================
+   LAST ROW
+========================================================== */
+
+.mat-mdc-row:last-child .mat-mdc-cell{
+
+    border-bottom:none;
+
+}
+
+/* ==========================================================
+   SORT ICON
+========================================================== */
+
+::ng-deep .mat-sort-header-arrow{
+
+    transform:scale(.75);
+
+}
+
+/* ==========================================================
+   CHECKBOX
+========================================================== */
+
+::ng-deep .mdc-checkbox{
+
+    transform:scale(.82);
+
+}
+
+/* ==========================================================
+   ICON BUTTONS
+========================================================== */
+
+::ng-deep .mat-mdc-icon-button{
+
+    width:34px;
+
+    height:34px;
+
+}
+
+::ng-deep .mat-mdc-icon-button .mat-icon{
+
+    font-size:18px;
+
+    width:18px;
+
+    height:18px;
+
+}
+
+/* ==========================================================
+   MATERIAL CELL ALIGNMENT
+========================================================== */
+
+.mat-column-actions{
+
+    width:80px;
+
+}
+
+.mat-column-status{
+
+    width:130px;
+
+}
+
+/* ==========================================================
+   DARK MODE
+========================================================== */
+
+body.dark-theme .table-card{
+
+    background:#1E293B;
+
+    border-color:#334155;
+
+}
+
+body.dark-theme .mat-mdc-header-row{
+
+    background:#243244;
+
+}
+
+body.dark-theme .mat-mdc-header-cell{
+
+    background:#243244;
+
+    color:#CBD5E1;
+
+    border-color:#334155;
+
+}
+
+body.dark-theme .mat-mdc-cell{
+
+    color:#E2E8F0;
+
+    border-color:#334155;
+
+}
+
+body.dark-theme .mat-mdc-row:hover{
+
+    background:#273449;
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:992px){
+
+table{
+
+min-width:820px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+table{
+
+min-width:760px;
+
+}
+
+.mat-mdc-header-cell{
+
+font-size:10px;
+
+padding:0 12px;
+
+}
+
+.mat-mdc-cell{
+
+font-size:12px;
+
+padding:0 12px;
+
+}
+
+.mat-mdc-row{
+
+height:48px;
+
+}
+
+.mat-mdc-header-row{
+
+height:42px;
+
+}
+
+}

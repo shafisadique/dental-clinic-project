@@ -1,0 +1,24 @@
+<div class="status-card">
+
+  <div class="card-header">
+    <h2>Status Distribution</h2>
+    <button class="menu-btn" aria-label="Menu">⋯</button>
+  </div>
+
+  <div class="chart-container">
+    <apx-chart
+      #chart
+      [series]="chartOptions.series"
+      [chart]="chartOptions.chart"
+      [labels]="chartOptions.labels"
+      [colors]="chartOptions.colors"
+      [legend]="chartOptions.legend"
+      [plotOptions]="chartOptions.plotOptions"
+      [responsive]="chartOptions.responsive"
+      [stroke]="chartOptions.stroke"
+      [tooltip]="chartOptions.tooltip"
+      [dataLabels]="chartOptions.dataLabels">
+    </apx-chart>
+  </div>
+
+</div>

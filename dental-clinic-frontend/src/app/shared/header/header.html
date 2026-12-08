@@ -1,0 +1,491 @@
+<!-- ===========================
+     TOP HEADER
+=========================== -->
+
+<header class="header" [class.scrolled]="isScrolled">
+
+  <div class="top-header">
+
+    <div class="container">
+
+      <div class="top-header-wrapper">
+
+        <!-- Left -->
+
+        <div class="top-header-left">
+
+          <a href="#" class="top-item">
+
+            <mat-icon>location_on</mat-icon>
+
+            <span>no 1, Road, Alo Babu Rd, Ansar Nagar, Bhadauni, Nawada, Bihar 805110</span>
+
+          </a>
+
+          <div class="top-item">
+
+            <mat-icon>schedule</mat-icon>
+
+            <span>Mon - Sat : 9:30 AM - 8:00 PM (Sun 2:00PM)</span>
+
+          </div>
+
+        </div>
+
+        <!-- Right -->
+
+        <div class="top-header-right">
+
+          <a href="tel:+919876543210" class="top-item">
+
+            <mat-icon>call</mat-icon>
+
+            <span>+91 79923 55040</span>
+
+          </a>
+
+          <div class="social-icons">
+
+            <a href="https://www.facebook.com/profile.php?id=61591446935139&rdid=SsGw4hHmDHuSbLvs&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BaasoJ61P%2F#">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://www.justdial.com/Nawada/Haider-Dental-Care-Ansar-Nagar-Main-Road/9999P6324-6324-251119170515-U3F4_BZDET">
+              <i class="fa-brands fa-google"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/raiyan-haider-b40217256/">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ===========================
+       MAIN HEADER
+  ============================ -->
+
+  <div class="main-header">
+
+    <div class="container">
+
+      <div class="navbar">
+
+        <!-- Logo -->
+
+        <a routerLink="/" class="logo">
+
+  <!-- Desktop Logo -->
+  <img
+    src="assets/logo.jpeg"
+    alt="Haider Dental Care"
+    class="desktop-logo">
+
+  <!-- Mobile Logo -->
+  <img
+    src="assets/logo.png"
+    alt="Haider Dental Care"
+    class="mobile-logo-img">
+
+</a>
+
+        <!-- Navigation -->
+
+        <nav class="desktop-menu">
+
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact:true}">
+            Home
+          </a>
+
+          <a
+            routerLink="/about"
+            routerLinkActive="active">
+            About Us
+          </a>
+
+          <a
+            routerLink="/services"
+            routerLinkActive="active">
+
+            Services
+
+            <mat-icon>
+              expand_more
+            </mat-icon>
+
+          </a>
+
+          <a
+            routerLink="/blog"
+            routerLinkActive="active">
+            Blog
+          </a>
+
+          <a
+            routerLink="/contact"
+            routerLinkActive="active">
+            Contact
+          </a>
+          <a
+            routerLink="/admin/login"
+            routerLinkActive="active">
+            Login
+          </a>
+
+        </nav>
+
+        <!-- Right -->
+
+        <div class="header-right">
+
+          <button
+            class="btn btn-primary" (click)="bookYourAppointment()">
+
+            Book Appointment
+
+          </button>
+
+          <!-- Mobile Menu -->
+
+          <button
+            class="mobile-toggle"
+            (click)="toggleMobileMenu()">
+
+            <mat-icon>
+
+              menu
+
+            </mat-icon>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+====================================================== -->
+
+<div
+  class="menu-overlay"
+  [class.active]="mobileMenuOpen"
+  (click)="onOverlayClick()">
+</div>
+
+<!-- =====================================================
+     MOBILE SIDEBAR
+====================================================== -->
+
+<aside
+  class="mobile-menu"
+  [class.active]="mobileMenuOpen">
+
+  <!-- Header -->
+
+  <div class="mobile-menu-header">
+
+    <a
+      routerLink="/"
+      class="mobile-logo"
+      (click)="closeMobileMenu()">
+
+      <img
+        src="assets/logo.jpeg"
+        alt="Haider Dental Care">
+
+    </a>
+
+    <button
+      class="close-btn"
+      (click)="closeMobileMenu()">
+
+      <mat-icon>
+
+        close
+
+      </mat-icon>
+
+    </button>
+
+  </div>
+
+  <!-- Body -->
+
+  <div class="mobile-menu-body">
+
+    <!-- Home -->
+
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact:true}"
+      (click)="closeMobileMenu()">
+
+      <mat-icon>home</mat-icon>
+
+      <span>Home</span>
+
+    </a>
+
+    <!-- About -->
+
+    <a
+      routerLink="/about"
+      routerLinkActive="active"
+      (click)="closeMobileMenu()">
+
+      <mat-icon>person</mat-icon>
+
+      <span>About Us</span>
+
+    </a>
+
+    <!-- Services -->
+
+    <div class="mobile-dropdown">
+
+      <button
+        class="mobile-dropdown-btn" routerLink="/services"
+            routerLinkActive="active">
+
+        <!-- (click)="toggleServicesDropdown()" -->
+        <div>
+
+          <mat-icon >
+
+            medical_services
+
+          </mat-icon>
+
+          <span>
+
+            Services
+
+          </span>
+
+        </div>
+
+        <mat-icon
+          [class.rotate]="servicesDropdown">
+
+          expand_more
+
+        </mat-icon>
+
+      </button>
+
+      <div
+        class="mobile-submenu"
+        [class.open]="servicesDropdown">
+
+        <a
+          routerLink="/services/general-dentistry"
+          (click)="closeMobileMenu()">
+
+          General Dentistry
+
+        </a>
+
+        <a
+          routerLink="/services/root-canal"
+          (click)="closeMobileMenu()">
+
+          Root Canal
+
+        </a>
+
+        <a
+          routerLink="/services/implants"
+          (click)="closeMobileMenu()">
+
+          Dental Implants
+
+        </a>
+
+        <a
+          routerLink="/services/aligners"
+          (click)="closeMobileMenu()">
+
+          Aligners
+
+        </a>
+
+        <a
+          routerLink="/services/whitening"
+          (click)="closeMobileMenu()">
+
+          Teeth Whitening
+
+        </a>
+
+      </div>
+
+    </div>
+
+ 
+
+    <!-- Blog -->
+
+    <a
+      routerLink="/blog"
+      routerLinkActive="active"
+      (click)="closeMobileMenu()">
+
+      <mat-icon>
+
+        article
+
+      </mat-icon>
+
+      <span>
+
+        Blog
+
+      </span>
+
+    </a>
+
+    <!-- Contact -->
+
+    <a
+      routerLink="/contact"
+      routerLinkActive="active"
+      (click)="closeMobileMenu()">
+
+      <mat-icon>
+
+        call
+
+      </mat-icon>
+
+      <span>
+
+        Contact
+
+      </span>
+
+    </a>
+
+    <a
+      routerLink="/admin/login"
+      routerLinkActive="active"
+      >
+      <mat-icon>
+
+        article
+
+      </mat-icon>
+
+      <span>
+
+        Login
+
+      </span>
+
+    </a>
+
+
+    <!-- Appointment -->
+
+    <button
+      class="btn btn-primary mobile-book-btn" (click)="bookYourAppointment()">
+
+      Book Appointment
+
+    </button>
+
+  </div>
+
+  <!-- Footer -->
+
+  <div class="mobile-menu-footer">
+
+    <div class="mobile-contact">
+
+      <h4>
+
+        Contact
+
+      </h4>
+
+      <p>
+
+        <mat-icon>call</mat-icon>
+
+        +91 79923 55040
+
+      </p>
+
+      <p>
+
+        <mat-icon>schedule</mat-icon>
+
+        Mon - Sat : 9:30 AM - 7:30 PM
+
+      </p>
+
+      <p>
+
+        <mat-icon>location_on</mat-icon>
+
+        Nawada, Bihar
+
+      </p>
+
+    </div>
+
+    <!-- Social -->
+
+    <div class="mobile-social">
+
+      <a href="#">
+
+        <i class="fa-brands fa-facebook-f"></i>
+
+      </a>
+
+      <a href="#">
+
+        <i class="fa-brands fa-instagram"></i>
+
+      </a>
+
+      <a href="#">
+
+        <i class="fa-brands fa-google"></i>
+
+      </a>
+
+      <a href="#">
+
+        <i class="fa-brands fa-youtube"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</aside>

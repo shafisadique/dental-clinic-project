@@ -1,0 +1,106 @@
+<div class="patient-details">
+
+  <div class="selection-header">
+    <span class="step-indicator">STEP 4 OF 5</span>
+    <h2>Your Details</h2>
+    <p class="subtitle">Please provide your contact information.</p>
+  </div>
+
+  <form class="details-form" (ngSubmit)="submitDetails()" #detailsForm="ngForm">
+
+    <div class="form-grid">
+      <!-- Name -->
+      <div class="form-group full-width">
+        <label for="name">
+          <i class="fa-regular fa-user"></i> Full Name <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="John Doe"
+          [(ngModel)]="patientData.name"
+          required
+          #nameInput="ngModel"
+          [class.error]="submitted && !patientData.name.trim()"
+        >
+        <span class="error-hint" *ngIf="submitted && !patientData.name.trim()">
+          Name is required
+        </span>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone">
+          <i class="fa-regular fa-phone"></i> Phone Number <span class="required">*</span>
+        </label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="+92 300 1234567"
+          [(ngModel)]="patientData.phone"
+          required
+          #phoneInput="ngModel"
+          [class.error]="submitted && !patientData.phone.trim()"
+        >
+        <span class="error-hint" *ngIf="submitted && !patientData.phone.trim()">
+          Phone number is required
+        </span>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">
+          <i class="fa-regular fa-envelope"></i> Email Address <span class="required">*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="john@example.com"
+          [(ngModel)]="patientData.email"
+          required
+          email
+          #emailInput="ngModel"
+          [class.error]="submitted && (!patientData.email.trim() || !patientData.email.includes('@'))"
+        >
+        <span class="error-hint" *ngIf="submitted && !patientData.email.trim()">
+          Email is required
+        </span>
+        <span class="error-hint" *ngIf="submitted && patientData.email.trim() && !patientData.email.includes('@')">
+          Please enter a valid email
+        </span>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group full-width">
+        <label for="message">
+          <i class="fa-regular fa-comment"></i> Additional Message <span class="optional">(Optional)</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Any special request or concern?"
+          [(ngModel)]="patientData.message"
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button type="button" class="btn-back" (click)="onBack.emit()">
+        <i class="fa-solid fa-arrow-left"></i> Back
+      </button>
+      <button
+        type="submit"
+        class="btn-continue"
+        [class.disabled]="!isValid"
+        [disabled]="!isValid"
+      >
+        Continue <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </form>
+</div>

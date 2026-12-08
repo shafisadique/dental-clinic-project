@@ -1,0 +1,39 @@
+<div class="upcoming-card">
+
+  <!-- Header -->
+  <div class="card-header">
+    <div>
+      <h3>Upcoming Appointments</h3>
+      <p>{{ appointments.length }} scheduled today</p>
+    </div>
+    <button class="view-btn">View All</button>
+  </div>
+
+  <!-- Appointment List -->
+  <div class="appointment-list">
+    <div class="appointment-item" *ngFor="let appointment of appointments">
+
+      <!-- Avatar -->
+      <div class="avatar">{{ appointment.avatar }}</div>
+
+      <!-- Details -->
+      <div class="appointment-info">
+        <h4>{{ appointment.patient }}</h4>
+        <p>{{ appointment.service }}</p>
+      </div>
+
+      <!-- Right Side -->
+      <div class="appointment-right">
+        <span class="time">
+          <mat-icon>schedule</mat-icon>
+          {{ appointment.time }}
+        </span>
+        <span class="status" [ngClass]="appointment.status.toLowerCase()">
+          {{ appointment.status }}
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
